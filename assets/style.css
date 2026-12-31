@@ -1,0 +1,139 @@
+/* Daniel - personal site. Single shared stylesheet; no preprocessor, no build step. */
+
+:root {
+  color-scheme: light dark;
+
+  --measure: 42rem;
+  --space: 1.25rem;
+
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #5c5c5c;
+  --rule: #e0e0e0;
+  --accent: #0b5cad;
+  --note-bg: #fff8e1;
+  --note-text: #6b5300;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --text: #e8e8e8;
+    --muted: #a0a0a0;
+    --rule: #333333;
+    --accent: #7db3ea;
+    --note-bg: #2a2416;
+    --note-text: #e3cf92;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: var(--accent); }
+a:hover, a:focus { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus {
+  position: static;
+  display: block;
+  padding: 0.5rem var(--space);
+  background: var(--note-bg);
+  color: var(--note-text);
+}
+
+/* Header and nav (duplicated in every page's markup; keep in step) */
+
+.site-header {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space) var(--space) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.site-name a { color: inherit; text-decoration: none; }
+.site-name a:hover { text-decoration: underline; }
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+.site-nav [aria-current="page"] {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.lang { margin: 0 0 0.75rem; font-size: 0.9375rem; }
+
+/* Main */
+
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 2.5rem var(--space) 3rem;
+}
+
+h1 { line-height: 1.2; margin: 0 0 0.5rem; font-size: 2rem; }
+h2 { line-height: 1.25; margin: 2.5rem 0 0.75rem; font-size: 1.375rem; }
+h3 { line-height: 1.3; margin: 1.75rem 0 0.5rem; font-size: 1.125rem; }
+
+.lead { font-size: 1.25rem; color: var(--muted); margin-top: 0; }
+
+/* Entry lists: publications, projects */
+
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries > li + li {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.entry-title { margin: 0 0 0.25rem; font-size: 1.125rem; }
+.entry-meta { margin: 0 0 0.5rem; color: var(--muted); font-size: 1rem; }
+.entry-links { margin: 0; font-size: 1rem; }
+
+/* Placeholder blocks. Every .todo is content still to be written: grep for them. */
+
+.todo {
+  background: var(--note-bg);
+  color: var(--note-text);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* Footer */
+
+.site-footer {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space);
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.site-footer p { margin: 0; }
+
+@media (max-width: 30rem) {
+  body { font-size: 1.0625rem; }
+  h1 { font-size: 1.75rem; }
+}
