@@ -131,9 +131,21 @@ opening files directly so that root-relative paths and directory links (`es/` �
 GitHub Pages serves this repo directly — **pushing to the default branch publishes the
 site**, with no review step in between. Treat every push as going live:
 
-- The repo is **not yet initialized as a git repository** (no `.git`). It needs
-  `git init`, a remote pointing at `danielipia/danielipia.github.io`, and an initial commit
-  before anything deploys.
 - Only commit or push when the owner asks.
 - Check both language trees and all four pages before a push that changes shared markup.
 - No `.nojekyll` is needed unless a path starting with `_` is ever added.
+
+### Custom domain
+
+The site is served at **https://danielipia.com**; `danielipia.github.io` redirects to it.
+
+- `CNAME` in the repo root holds the bare domain (`danielipia.com`, no scheme, no trailing
+  slash, one line). **Do not delete or rename it** — removing it drops the custom domain and
+  GitHub reverts to serving at `danielipia.github.io`.
+- DNS is hosted at Cloudflare: four A and four AAAA records at the apex pointing at GitHub
+  Pages, plus a `www` CNAME to `danielipia.github.io.`. All must stay **DNS-only (grey
+  cloud)** — Cloudflare's proxy in front of Pages causes certificate errors and redirect
+  loops.
+- All internal links are relative and no page hardcodes a hostname, so the domain can change
+  without touching markup. Keep it that way: never hardcode `https://danielipia.com` in a
+  page.

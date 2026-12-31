@@ -1,6 +1,7 @@
 # danielipia.github.io
 
-Source for my personal website: https://danielipia.github.io
+Source for my personal website: https://danielipia.com
+(`danielipia.github.io` redirects here.)
 
 A hand-written static site - no build step, no generator. The files here are the files
 GitHub Pages serves.
