@@ -285,9 +285,10 @@ p { margin: 0 0 1.1875rem; }
   :root { --space: 1.5rem; --photo: 6.875rem; }   /* 24px, 110px */
   .topbar { padding-top: 2rem; }
   .page { padding-top: 1.5rem; }
-  /* The reference centres its intro on phones; ours reads name, photo, bio */
-  .profile { text-align: center; }
-  .portrait { margin-left: auto; margin-right: auto; border-radius: 0.875rem; }
+  /* Left-aligned on phones, the same as desktop. The reference centres its
+     intro here; this page does not, because the owner asked for one
+     alignment across every width. Do not re-centre it. */
+  .portrait { border-radius: 0.875rem; }
 }
 
 @media (max-width: 26rem) {

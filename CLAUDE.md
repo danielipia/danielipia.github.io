@@ -67,7 +67,10 @@ words, translated in the Spanish copy.
 - **Teaching** — one line per role: `<strong>Role</strong> · Course · Institution · Term`.
 - **Background** — education and experience, newest first, as a `.dated` list: the years in
   a `<span class="when">`, the entry in a second `<span>`. The grid gives each `<li>` exactly
-  two cells, so an entry with one child or three will not line up.
+  two cells, so an entry with one child or three will not line up. Fields inside an entry are
+  separated by ` | `, not by the ` · ` the link rows and Teaching use. That is the owner's
+  choice and the one place on the page where the two differ. An open range such as `2026–`
+  marks something current; the column is 80px, so `2026–present` does not fit.
 - **Personal** — short paragraphs opening with a bold run-in label (`.runin`). This is what
   makes the page read as a person rather than a CV.
 - **News** — dated one-liners. Optional; delete the section rather than let it go stale.
@@ -169,6 +172,8 @@ It must still work on phones and tablets. Verified at 320 / 375 / 414 / 768 / 10
 
 - Body and heading sizes use `clamp()`; do not replace them with fixed `px`.
 - `.thumb` spans the row's full width below 48rem; `.dated` rows stack below 26rem.
+- The 40rem block only shrinks things: the portrait to 110px with a 14px radius, the
+  spacing token, and the top padding. It does not realign anything.
 - `@media (pointer: coarse)` gives the top-bar buttons a 44px minimum tap target. Keep it.
 - `overflow-wrap: break-word` on `body` stops long DOIs and URLs from overflowing.
 - The print stylesheet drops both width caps, collapses the bio to one column, hides the top
@@ -207,7 +212,10 @@ already made; changing one is fine, drifting back to the default is not.
 - Warm cream background + serif display + terracotta accent. Or near-black + acid green.
   Or a purple-to-blue gradient anywhere.
 - Emoji as section markers or bullets.
-- Everything centred. This page is left-aligned; only deliberate exceptions get centred.
+- Everything centred. **The page is left-aligned at every width**, phones included. The
+  reference centres its intro below 640px and this page did too for a while; the owner
+  asked for one alignment everywhere, so the stylesheet now has no `text-align` at all.
+  Do not re-centre the phone layout.
 - The same rounded card repeated for every block. Cards are for things that are actually
   card-like, and this site has none.
 - A full-viewport hero, or anything sized to `100vh`.
