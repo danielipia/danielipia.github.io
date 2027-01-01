@@ -18,11 +18,12 @@ and git are).
 - JavaScript is limited to the theme toggle (`assets/theme.js` plus a small `<head>`
   bootstrap). The site must stay fully readable and navigable with JS disabled; the theme
   button is hidden in that case, via `.js` on `<html>`, because it would do nothing.
-- No analytics, trackers or CDN dependencies, and **no third-party font link**. Webfonts
-  are allowed but must be self-hosted: woff2 files in `assets/fonts/`, declared with
-  `@font-face` and `font-display: swap`, with a real system fallback stack. A
-  `fonts.googleapis.com` link leaks every visitor's IP to Google and is a third-party
-  dependency on a site that otherwise has none.
+- No analytics, trackers or CDN dependencies, and **no third-party font link**. The site
+  downloads no font at all: the type is Palatino, a system face, declared as a stack with
+  real fallbacks. See `## Type`. If a webfont is ever wanted, it must be self-hosted as
+  woff2 in `assets/fonts/` with `@font-face` and `font-display: swap` — never a
+  `fonts.googleapis.com` link, which leaks every visitor's IP to Google and is a
+  third-party dependency on a site that otherwise has none.
 
 ## Site structure
 
@@ -72,9 +73,12 @@ entry is the most visible kind of neglect on a page like this.
 The footer also credits the design to samuelperezdi.com, which in turn credits
 smsharma.github.io. Keep the credit; the layout is genuinely adapted from it.
 
-`.portrait-empty` is a placeholder box that only reserves the photo's square. Replace the
-whole block with the commented `<img class="portrait">` above it, then delete the
-`.portrait-empty` rule from the stylesheet.
+The portrait is `assets/img/portrait.jpg`: 400×400, displayed at 168px so it stays sharp on
+2× screens, about 41 KB. Replacing it means re-exporting at 400×400 and **stripping the
+metadata** — the original carried XMP, and camera or phone files often carry GPS coordinates
+that would then be public. Keep the `width`/`height` attributes so the space is reserved
+before the image loads, and keep `height: auto` on `.portrait`, or those attributes distort
+it. Its `alt` describes the picture in each language; it is not decorative.
 
 Placeholder content is marked `class="todo"` on the element. `grep -rn 'class="todo"' .`
 lists everything still to be written; the `.todo` style only exists to make gaps obvious
@@ -111,23 +115,26 @@ and `main` follows with the sections.
 ### Widths are taken from the reference, measured not guessed
 
 `samuelperezdi.com` uses `max-width: 984px` on its container with a 22px Palatino body, and
-its running text is **not** 984px wide: the photo and thumbnails sit beside the text as flex
-siblings and eat into it. Those measurements are the source of these tokens.
+its section text really does span all 984px — only the intro and the publication metadata
+are narrower, because the photo and thumbnails sit beside them as flex siblings and eat into
+the column. Those measurements are the source of these tokens.
 
 | Token | Value | What it is |
 | --- | --- | --- |
-| `--page` | 61.5rem (984px) | Outer column: intro block, top bar, section rules, footer |
-| `--content` | 47.5rem (760px) | Caps `main`; 984 minus the photo and its gap |
+| `--page` | 61.5rem (984px) | The whole column: top bar, intro, section text, footer |
 | `--photo` | 10.5rem (168px) | Portrait, exactly the reference's size |
 | `--photo-gap` | 3.625rem (58px) | Gap between text and photo |
 | `--thumb` | 12.5rem (200px) | Publication thumbnail |
 
-Running text lands near **77 characters** at the 20px body size, against the reference's 74.
+There is **no separate cap on `main`**. The owner chose the reference's full width on
+purpose, so section text runs to the same measure the reference does: about 105 characters
+at 19px, against its 112. The intro is narrower by the photo, and splits into two columns
+above 64rem, which brings each column back near 41.
 
-**Width and body size are coupled.** 984px only reads well because the type is large; the
-reference gets there with 22px, this site with a 20px `clamp()` ceiling. If either changes,
-recompute the other — a wide container with small type is exactly the problem that started
-this redesign.
+**Width and body size are coupled.** 984px only reads well because the type is large and the
+face is a true book serif. The reference gets there with 22px, this site with 19px in the
+sections. If either changes, recompute the other — a wide container with small type is
+exactly the problem that started this redesign.
 
 ### The photo is a flex sibling, never a float
 
@@ -153,18 +160,24 @@ It must still work on phones and tablets. Verified at 320 / 375 / 414 / 768 / 10
 
 ## Type
 
-**Libre Franklin**, one family, self-hosted. Variable weight 400–700, roman and italic,
-latin and latin-ext subsets: four woff2 files in `assets/fonts/`, about 124 KB in total,
-declared with `@font-face` and `font-display: swap` at the top of `style.css`. The licence
-(SIL OFL 1.1) ships beside them in `assets/fonts/OFL.txt` and must stay there.
+**Palatino**, the same face the reference uses, as a system stack:
+`"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif`. Nothing is downloaded, so
+there is no `@font-face`, no `assets/fonts/` directory and no font licence to ship. Georgia
+is the fallback that matters — it is on every platform Palatino is missing from, and it is
+a book serif too, so the page degrades in width rather than in character.
 
-There is no second face. Hierarchy comes from weight and size: 700 for the name, 600 for
-section headings and entry titles, 400 for everything else. `--font-body` and `--font-ui`
-both resolve to the same stack, kept as two tokens only so metadata could diverge later.
+Do not add `@font-face` back without the owner asking. The self-hosted Libre Franklin that
+used to live in `assets/fonts/` was removed deliberately; re-adding a webfont means
+re-adding bytes, a licence file and a FOUT to a page that currently has none of them.
 
-Section headings are set in small uppercase with a little tracking and a hairline rule — a
-deliberate institutional register, not a default. If it ever reads as dated, change it on
-purpose rather than drifting to title case.
+There is no second face. Hierarchy comes from weight and size: 700 for the name, section
+headings and entry titles, 400 for everything else. `--font-body` and `--font-ui` both
+resolve to the same stack, kept as two tokens only so metadata could diverge later.
+
+Section headings are **normal case**, 20px, 700, with a hairline rule above the section —
+the reference's own treatment. They were small uppercase with tracking until the reference's
+stylesheet was actually measured. Do not put the uppercase back by reflex; change it on
+purpose if at all.
 
 ## Not looking machine-made
 
@@ -187,11 +200,14 @@ already made; changing one is fine, drifting back to the default is not.
 
 **Always:**
 
-- Keep running text near **65 characters** per line. This is the single most visible fix:
-  an over-wide measure is what made the first version feel wrong. Check it after any change
-  to `--content` or the font size.
-- Pair a display face and a body face on purpose, and **self-host both** in `assets/fonts/`
-  as woff2 with a real fallback stack. No Google Fonts link, no CDN — see the Stack section.
+- Couple the measure to the type. This site runs wide on purpose — about 105 characters in
+  the sections — and that only works because the body is 19px Palatino, a face built for
+  long measures. The rule is not a character count; it is that width, size and face are
+  decided together. Shrinking the type without narrowing the column is the mistake that
+  made the first version feel wrong. Recompute after any change to `--page` or a font size.
+- Choose the typeface on purpose and give it a real fallback stack. Either a system face,
+  as now, or **self-hosted** woff2 in `assets/fonts/`. No Google Fonts link, no CDN — see
+  the Stack section.
 - Keep one type scale and stay on it. Sizes come from the scale, not from taste per element.
 - `text-wrap: balance` on headings. `font-variant-numeric: tabular-nums` wherever digits
   line up in a column, such as the `News` dates.
