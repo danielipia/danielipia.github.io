@@ -41,7 +41,7 @@ and git are).
   assets/
     style.css         Single shared stylesheet
     theme.js          Theme toggle
-    favicon.svg       Sun mark, #E8A33D
+    favicon.svg       Chessboard mark, monochrome, inverts with the browser theme
     img/              Photos, figures, thumbnails
     cv.pdf            (to be added) CV, English — the link row already points here
     cv-es.pdf         (to be added) CV, Spanish — the link row already points here
@@ -55,7 +55,8 @@ and git are).
 and links out to the real artefacts (CV PDF, GitHub repos, DOIs, profiles). Do not add new
 pages unless the owner asks; a per-project write-up page is the one likely exception.
 
-The intro block is name → photo → bio → link row. Then the sections:
+The intro block is name → pronunciation line → photo → bio → link row. Then the
+sections:
 News → Research → Projects → Teaching → Background → Personal → Contact. Headings are plain
 words, translated in the Spanish copy.
 
@@ -65,15 +66,20 @@ words, translated in the Spanish copy.
   and under-review work explicitly; never imply something is published when it is not.
 - **Projects** — title, tools, one or two lines on problem and result, link row.
 - **Teaching** — one line per role: `<strong>Role</strong> · Course · Institution · Term`.
-- **Background** — education and experience, newest first, as a `.dated` list: the years in
-  a `<span class="when">`, the entry in a second `<span>`. The grid gives each `<li>` exactly
-  two cells, so an entry with one child or three will not line up. Fields inside an entry are
-  separated by ` | `, not by the ` · ` the link rows and Teaching use. That is the owner's
-  choice and the one place on the page where the two differ. An open range such as `2026–`
-  marks something current; the column is 80px, so `2026–present` does not fit.
+- **Background** — education and experience as continuous prose, newest first, not a list.
+  Two paragraphs: the current role, then the degrees. The owner asked for prose after seeing
+  it as a `.dated` list with a year column, so do not put the list back. Years go inside the
+  sentences (`Since 2026`, `in 2025`, `from 2018 to 2023`), and every institution is named in
+  full with its faculty linked.
 - **Personal** — short paragraphs opening with a bold run-in label (`.runin`). This is what
   makes the page read as a person rather than a CV.
 - **News** — dated one-liners. Optional; delete the section rather than let it go stale.
+- **Pronunciation line** — one link under the name, in square brackets, to the owner's
+  SpanishDict entry. The brackets sit outside the `<a>`, so the link text still reads on its
+  own in a screen reader's list of links. It is set in `--muted`, not the accent: an
+  accent-blue link directly under the name competes with the name, which is the one loud
+  thing in the intro. The top-bar buttons already read as interactive in the same muted
+  colour. Contrast is 5.3:1 light and 7.1:1 dark.
 
 Teaching, Personal and News are all optional. Delete any of them outright rather than leave
 it empty or stale — an abandoned section is worse than a missing one.
@@ -95,6 +101,18 @@ it. Its `alt` describes the picture in each language; it is not decorative.
 Placeholder content is marked `class="todo"` on the element. `grep -rn 'class="todo"' .`
 lists everything still to be written; the `.todo` style only exists to make gaps obvious
 while drafting, so remove the class along with the placeholder text.
+
+### The favicon
+
+`assets/favicon.svg` is a 4&times;4 chessboard, monochrome: `#1a1a1a` with `#fdfdfb` squares.
+It was a sun in `#E8A33D` until the owner asked for chess and then for no colour.
+
+It carries a `<style>` block with `@media (prefers-color-scheme: dark)` that swaps the two
+fills, because the ink version sits at 1.1:1 against a dark browser tab and all but
+disappears there. Inverted it is 15.8:1. A browser that ignores the query renders the
+light-tab version, which is the plain ink board, so the fallback is the design itself.
+**Keep the media query**, and keep both fills as classes rather than `fill` attributes: an
+attribute would beat the stylesheet and the dark case would stop working.
 
 ## Bilingual rule (EN / ES)
 
@@ -151,15 +169,18 @@ exactly the problem that started this redesign.
 
 ### The photo sits beside the text, never on a float
 
-`<h1>` is a direct child of `header.profile`, before the `<img>`, with `.profile-text`
-after it. That order is what phones get: **name, then photo, then bio**. The owner asked for
-this after seeing the name land under the photo — do not move the `<h1>` back inside
-`.profile-text`, which is what caused it.
+`<h1>` and `<p class="pronounce">` are direct children of `header.profile`, before the
+`<img>`, with `.profile-text` after it. That order is what phones get: **name, pronunciation
+line, photo, bio**. The owner asked for it after seeing the name land under the photo — do
+not move the `<h1>` back inside `.profile-text`, which is what caused it.
 
-From `48rem` up, `.profile` becomes a two-cell grid: `minmax(0, 1fr)` for the name and the
-bio, stacked in column 1, and `var(--photo)` for the portrait, which spans both rows in
-column 2. `row-gap` is 34px, the reference's gap under the name, so `h1`'s own bottom margin
-is zeroed there. Publication entries are still a flex row — `.thumb` beside `.entry-info`.
+From `48rem` up, `.profile` becomes a grid of two columns: `minmax(0, 1fr)` holds the name,
+the pronunciation line and the bio in three explicitly placed rows, and `var(--photo)` holds
+the portrait, spanning `1 / -1`. There is **no `row-gap`**; each row carries its own bottom
+margin, because the gap under the name (10px) and the gap under the pronunciation line (20px)
+are different. Adding a fourth child to `.profile` means placing it on a row of its own, or
+it lands in the photo's column. Publication entries are still a flex row — `.thumb` beside
+`.entry-info`.
 
 Neither is a float, and that is deliberate. A float is **not guaranteed to intrude into a
 multicol element**, so a floated photo beside the two-column bio renders differently per

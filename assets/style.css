@@ -138,10 +138,26 @@ h1 {
   line-height: 1.12;
   letter-spacing: -0.02em;
   text-wrap: balance;
-  /* Narrow screens read name -> photo -> bio, so the gap here is to the
-     photo. The desktop grid below zeroes this and uses row-gap instead. */
-  margin: 0 0 1.25rem;     /* 20px */
+  /* The pronunciation line sits directly under the name at every width, so
+     this gap is to that line, not to the photo. */
+  margin: 0 0 0.625rem;    /* 10px */
 }
+
+.pronounce {
+  font-size: 1rem;         /* 16px */
+  color: var(--muted);
+  margin: 0 0 1.25rem;     /* 20px, to the photo on phones, to the bio above 48rem */
+}
+
+/* A quiet link: the accent blue directly under the name competes with it, and
+   the name is the one thing in the intro that should be loud. Muted is already
+   how the top-bar buttons read as interactive. 5.3:1 light, 7.1:1 dark. */
+.pronounce a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.pronounce a:hover, .pronounce a:focus { color: var(--accent); }
 
 /* Icons
 
@@ -260,12 +276,15 @@ p { margin: 0 0 1.1875rem; }
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--photo);
     column-gap: var(--photo-gap);
-    row-gap: 2.125rem;       /* 34px, the reference's gap under the name */
     align-items: start;
   }
-  .profile > h1 { grid-column: 1; grid-row: 1; margin-bottom: 0; }
-  .profile-text { grid-column: 1; grid-row: 2; min-width: 0; }
-  .portrait { grid-column: 2; grid-row: 1 / span 2; margin-bottom: 0; }
+  /* Three stacked rows in column 1, spaced by their own margins rather than a
+     row-gap, because the gap under the name and the gap under the
+     pronunciation line are not the same. */
+  .profile > h1 { grid-column: 1; grid-row: 1; }
+  .profile > .pronounce { grid-column: 1; grid-row: 2; }
+  .profile-text { grid-column: 1; grid-row: 3; min-width: 0; }
+  .portrait { grid-column: 2; grid-row: 1 / -1; margin-bottom: 0; }
 
   .entries > li { display: flex; gap: 1.75rem; align-items: flex-start; }
   .thumb { margin-bottom: 0; }
