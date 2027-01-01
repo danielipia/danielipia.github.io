@@ -1,58 +1,122 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daniel | Data science &amp; research</title>
-  <meta name="description" content="Daniel, engineering physicist working in data science and research.">
+  <title>Daniel F. Ipia-Achury</title>
+  <meta name="description" content="Daniel F. Ipia-Achury, engineering physicist working in data science and research.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/style.css">
+  <script>
+    /* Apply the stored theme before first paint, and reveal the toggle only
+       when scripting is available. Light is the default. */
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#content">Skip to content</a>
 
-  <header class="site-header">
-    <p class="site-name"><a href="index.html">Daniel</a></p>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page">About</a></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="cv.html">CV &amp; contact</a></li>
+  <div class="topbar">
+    <a class="btn" href="es/index.html" lang="es" hreflang="es">Espa&ntilde;ol</a>
+    <button class="btn theme-toggle" id="theme-toggle" type="button"
+            aria-pressed="false" data-label-dark="Dark" data-label-light="Light">
+      <span class="icon" aria-hidden="true">&#9790;</span><span class="txt">Dark</span>
+    </button>
+  </div>
+
+  <div class="page" id="content" tabindex="-1">
+
+    <header class="profile">
+      <!-- Photo: drop a square image in assets/img/ and uncomment.
+      <img class="portrait" src="assets/img/portrait.jpg" alt="Describe what is shown, e.g. Daniel F. Ipia-Achury outdoors">
+      -->
+
+      <h1>Daniel F. Ipia-Achury</h1>
+
+      <p class="lead todo">TODO: two or three sentences, first person. Who you are, where you
+      work or study, and what you work on. Keep jargon out of the first line.</p>
+
+      <p class="linkrow todo">TODO: link row separated by &middot; &mdash; CV (PDF), GitHub,
+      LinkedIn, Google Scholar, ORCID. Add only the ones you actually have.</p>
+      <!-- Once assets/cv.pdf exists and you have the profile URLs, replace the line above with:
+      <p class="linkrow">
+        <a href="assets/cv.pdf">CV</a> &middot;
+        <a href="https://github.com/danielipia">GitHub</a> &middot;
+        <a href="https://www.linkedin.com/in/...">LinkedIn</a> &middot;
+        <a href="https://scholar.google.com/citations?user=...">Google Scholar</a> &middot;
+        <a href="https://orcid.org/0000-0000-0000-0000">ORCID</a>
+      </p>
+      -->
+    </header>
+
+    <main>
+      <h2>News</h2>
+      <ul class="dated">
+        <li><span class="when todo">Mon 20XX</span> <span class="todo">TODO: a one-line update
+        &mdash; a paper accepted, a talk given, a new position. Newest first. Delete this whole
+        section if you would rather not maintain it.</span></li>
       </ul>
-    </nav>
-    <p class="lang"><a href="es/index.html" lang="es" hreflang="es">Español</a></p>
-  </header>
 
-  <main id="main">
-    <h1>Daniel</h1>
-    <p class="lead">Engineering physicist working in data science and research.</p>
+      <h2>Research</h2>
+      <p class="todo">TODO: add publications, newest first. Copy the template in the HTML
+      comment below. Mark preprints and work under review explicitly.</p>
 
-    <!-- Photo: drop a file in assets/img/ and uncomment.
-    <img src="assets/img/portrait.jpg" alt="Describe what is shown, e.g. Daniel in the lab" width="200">
-    -->
+      <!-- Entry template. Own name in <strong>. Drop any line or link that does not apply.
+      <ul class="entries">
+        <li>
+          <img class="thumb" src="assets/img/pub1.png" alt="Figure from the paper">
+          <p class="entry-title">Title of the paper</p>
+          <p class="entry-authors"><strong>D. F. Ipia-Achury</strong>, A. Coauthor, B. Coauthor</p>
+          <p class="entry-venue">Journal Name, vol. 1, pp. 1&ndash;10 &middot; 2027</p>
+          <p class="entry-links">
+            <a href="https://doi.org/...">Paper</a> &middot;
+            <a href="https://github.com/danielipia/...">Code</a>
+          </p>
+        </li>
+      </ul>
+      -->
 
-    <h2>About</h2>
-    <p class="todo">TODO: two or three sentences on your background, current affiliation and
-    what you work on. Written in the first person, no jargon in the opening line.</p>
+      <h2>Projects</h2>
+      <p class="todo">TODO: add projects, most interesting first. Three to six strong entries
+      beat a long list.</p>
 
-    <h2>Research interests</h2>
-    <ul>
-      <li class="todo">TODO: first interest</li>
-      <li class="todo">TODO: second interest</li>
-      <li class="todo">TODO: third interest</li>
-    </ul>
+      <!-- Entry template.
+      <ul class="entries">
+        <li>
+          <p class="entry-title">Project name</p>
+          <p class="entry-venue">Python, scikit-learn, DuckDB</p>
+          <p>What problem it solves and what the result was. One or two lines.</p>
+          <p class="entry-links">
+            <a href="https://github.com/danielipia/...">Repository</a> &middot;
+            <a href="...">Write-up</a>
+          </p>
+        </li>
+      </ul>
+      -->
 
-    <h2>Currently</h2>
-    <p class="todo">TODO: what you are working on right now, and whether you are open to
-    collaboration, positions or review requests.</p>
+      <h2>Background</h2>
+      <p class="todo">TODO: education &mdash; degree, institution, years, newest first. Add the
+      thesis title and advisor where relevant.</p>
+      <p class="todo">TODO: experience &mdash; role, organisation, years, one line on what you did.</p>
 
-    <p><a href="publications.html">Publications</a> &middot;
-       <a href="projects.html">Projects</a> &middot;
-       <a href="cv.html">CV &amp; contact</a></p>
-  </main>
+      <h2>Contact</h2>
+      <p class="todo">TODO: the email you want shown publicly. Many academics obfuscate it,
+      e.g. <em>daniel [at] example.edu</em>, to slow down scrapers.</p>
+      <p class="linkrow"><a href="https://github.com/danielipia">GitHub</a></p>
+    </main>
+
+  </div>
 
   <footer class="site-footer">
-    <p>&copy; Daniel &middot; <a href="https://github.com/danielipia">GitHub</a></p>
+    <p>&copy; Daniel F. Ipia-Achury &middot; <a href="https://github.com/danielipia/danielipia.github.io">Source</a></p>
   </footer>
+
+  <script src="assets/theme.js"></script>
 </body>
 </html>

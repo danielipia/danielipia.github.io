@@ -1,151 +1,159 @@
 # CLAUDE.md
 
-Personal data science / academic portfolio for Daniel (engineering physicist), served at
-https://danielipia.github.io via GitHub Pages.
+Personal data science / academic portfolio for **Daniel F. Ipia-Achury** (engineering
+physicist), served at https://danielipia.com via GitHub Pages.
+
+Design is adapted from https://www.samuelperezdi.com — single page, single column,
+text-forward, short labelled sections, link rows separated by ` · `. Keep that character:
+content first, almost no chrome.
 
 ## Stack: plain HTML + CSS, no build step
 
-This is deliberately a hand-written static site. **There is no build, no bundler, no
-package.json, and no JS framework.** Files in the repo are exactly the files GitHub Pages
-serves. Do not introduce Node, npm, Jekyll, Quarto, Tailwind, React, or a static site
-generator without the owner asking for it — none of those toolchains are installed on this
-machine (no `node`, `npm`, `ruby`, or `quarto`; Python 3.10 and git are available).
+Hand-written static site. **No build, no bundler, no package.json, no JS framework.** The
+files in the repo are exactly the files GitHub Pages serves. Do not introduce Node, npm,
+Jekyll, Quarto, Tailwind, React, or a static site generator without the owner asking —
+none of those toolchains are installed (no `node`, `npm`, `ruby`, `quarto`; Python 3.10
+and git are).
 
-Consequences to work within:
-
-- Shared layout (nav, footer) is **duplicated per page**, not templated. When changing the
-  nav or footer, update every page — including the Spanish mirror — in the same change.
-- JavaScript is optional and must stay vanilla, inline or in a single small file. The site
-  must be fully readable and navigable with JS disabled.
+- JavaScript is limited to the theme toggle (`assets/theme.js` plus a small `<head>`
+  bootstrap). The site must stay fully readable and navigable with JS disabled; the theme
+  button is hidden in that case, via `.js` on `<html>`, because it would do nothing.
 - No external fonts, analytics, trackers, or CDN dependencies. Everything is self-hosted.
 
 ## Site structure
 
 ```
 /
-  index.html          Home / about + bio          (EN)
-  publications.html   Papers, preprints, posters  (EN)
-  projects.html       Data science work           (EN)
-  cv.html             CV + contact links          (EN)
-  es/
-    index.html        Spanish mirror of each page
-    publications.html
-    projects.html
-    cv.html
+  index.html          The whole English site, one page
+  es/index.html       The whole Spanish site, one page
   assets/
     style.css         Single shared stylesheet
-    cv.pdf            Downloadable CV (EN)
-    cv-es.pdf         Downloadable CV (ES)
-    img/              Photos, figures, project thumbnails
+    theme.js          Theme toggle
+    favicon.svg       Sun mark, #E8A33D
+    img/              Photos, figures, thumbnails
+    cv.pdf            (to be added) CV, English
+    cv-es.pdf         (to be added) CV, Spanish
+  CNAME               Custom domain; see Deployment
   README.md
   CLAUDE.md
 ```
 
-Note: the stylesheet lives at `assets/style.css`. Root pages link it as `assets/style.css`,
-pages under `es/` as `../assets/style.css`. If it ever moves, all eight pages' `<link
-rel="stylesheet">` must be updated in the same change.
+**It is a one-page site per language.** There are no section pages — `publications.html`,
+`projects.html` and `cv.html` were removed deliberately. Everything lives on the single page
+and links out to the real artefacts (CV PDF, GitHub repos, DOIs, profiles). Do not add new
+pages unless the owner asks; a per-project write-up page is the one likely exception.
 
-Placeholder content is marked with `class="todo"` on the element. `grep -rn 'class="todo"' .`
-lists everything still to be written; the `.todo` style is only there to make gaps obvious
+Section order on the page: name → bio → link row → News → Research → Projects → Background
+→ Contact. Headings are plain words, translated in the Spanish copy.
+
+- **Research** — reverse-chronological. Each entry: optional thumbnail, bold title, author
+  line with the owner's name in `<strong>`, venue line, then a ` · ` link row. Mark preprints
+  and under-review work explicitly; never imply something is published when it is not.
+- **Projects** — title, tools, one or two lines on problem and result, link row.
+- **Background** — education and experience, newest first.
+- **News** — dated one-liners. Optional; delete the section rather than let it go stale.
+
+Placeholder content is marked `class="todo"` on the element. `grep -rn 'class="todo"' .`
+lists everything still to be written; the `.todo` style only exists to make gaps obvious
 while drafting, so remove the class along with the placeholder text.
-
-### The four sections
-
-- **About / bio** (`index.html`) — short intro, photo, research interests, affiliation.
-- **Publications** (`publications.html`) — reverse-chronological. Each entry: authors (own
-  name in bold or `<strong>`), year, title, venue, then links (DOI, PDF, code, poster).
-  Mark preprints and under-review items explicitly; never imply something is published when
-  it is not.
-- **Projects** (`projects.html`) — repos, notebooks, dashboards, write-ups. Each entry:
-  title, one-or-two-line description, tools used, links to repo/live demo/write-up.
-- **CV + contact** (`cv.html`) — link to the PDF, plus email, GitHub, LinkedIn, ORCID,
-  Google Scholar. Keep the PDF and the on-page summary in step.
 
 ## Bilingual rule (EN / ES)
 
-Every English page has a Spanish counterpart at the same filename under `es/`, and vice
-versa. **Content changes are never one-sided:** adding a publication, project, or section to
-an English page means adding it to the Spanish page in the same change, and the reverse.
-If the Spanish copy genuinely cannot be written yet, say so explicitly rather than silently
-leaving the mirror stale.
+`index.html` and `es/index.html` are mirrors. **Content changes are never one-sided:**
+adding a publication, project or section to one means adding it to the other in the same
+change. If the Spanish copy genuinely cannot be written yet, say so explicitly rather than
+silently leaving the mirror stale.
 
-- Set `<html lang="en">` / `<html lang="es">` correctly on every page.
-- Each page carries a language switch linking to its own counterpart (not just the home
-  page), with `hreflang` and `lang` on the link.
-- Paths: root pages use `assets/...` and `es/...`; pages under `es/` use `../assets/...`
-  and `../...`. Getting this wrong is the most common breakage here — check relative paths
-  after every move.
-- Translate content, not structure. Both language trees keep the same page set, headings,
-  and ordering so they stay diffable.
+- `<html lang="en">` / `<html lang="es">` must be correct on each.
+- Each page's top bar links to the other, with `lang` and `hreflang` on the link.
+- Paths: the root page uses `assets/…`, the Spanish page uses `../assets/…`. Getting this
+  wrong is the most common breakage here — check after every move.
+- Translate content, not structure. Both keep the same section order and headings so they
+  stay diffable.
+
+## Theme toggle
+
+Light is the default. `[data-theme="dark"]` on `<html>` switches the custom properties; the
+choice is stored in `localStorage` under `theme`. The `<head>` bootstrap applies it before
+first paint to avoid a flash, so **keep that script inline and blocking** — moving it to
+`theme.js` reintroduces the flash. `theme.js` is shared by both languages and takes its
+button labels from `data-label-dark` / `data-label-light`, so it needs no translation.
+
+## Layout: desktop first
+
+**Desktop is the primary target.** From `64rem` up, `.page` is a two-column grid:
+a sticky `header.profile` on the left (photo, name, bio, link row) and `main` on the right
+(the sections). Below `64rem` the grid collapses to one column in document order, profile
+first — so the markup order is already the mobile order and must stay that way.
+
+Widths come from three custom properties, not a single measure: `--content` (the reading
+column, 44rem, 48rem past 100rem), `--aside` (the profile column) and `--gap`. The top bar,
+page and footer all use `calc(var(--aside) + var(--gap) + var(--content))` so their edges
+line up; change one property, not three literals.
+
+The reading column stays near 44–48rem on purpose. Widening it further to fill a large
+monitor pushes the line length past comfortable reading — use the left column for that
+space instead.
+
+It must still work on phones and tablets. Verified at 320 / 375 / 414 / 768 / 1024 / 1440 px.
+
+- Body and heading sizes use `clamp()`; do not replace them with fixed `px`.
+- `.thumb` un-floats and stacks below 30rem; `.dated` rows stack below 26rem.
+- `@media (pointer: coarse)` gives the top-bar buttons a 44px minimum tap target. Keep it.
+- `overflow-wrap: break-word` on `body` stops long DOIs and URLs from overflowing.
+- The print stylesheet un-grids `.page`, un-sticks the profile, hides the top bar and
+  expands link URLs.
 
 ## Conventions
 
-**HTML**
+**HTML** — semantic elements, one `<h1>` per page, no skipped heading levels. Keep the head
+boilerplate: charset, viewport, `<title>`, `<meta name="description">`, favicon link,
+stylesheet link. 2-space indent, lowercase tags and attributes, double-quoted values, no
+minification. Write non-ASCII as HTML entities in markup (`&ntilde;`, `&oacute;`) so the
+files stay ASCII-safe through any tooling; the pages still declare UTF-8.
 
-- Semantic elements: `<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`, real heading
-  hierarchy (one `<h1>` per page, no skipped levels). Lists of publications and projects are
-  `<ul>`/`<ol>`, not stacks of `<div>`s.
-- Keep the existing head boilerplate on every page: `charset`, `viewport`, a descriptive
-  `<title>` of the form `Daniel | <section>`, and the stylesheet link. Add a
-  `<meta name="description">` per page.
-- Hand-written and readable: 2-space indent, lowercase tags and attributes, double-quoted
-  attribute values. No minification.
+**CSS** — one stylesheet, no preprocessor. Custom properties on `:root` for the light theme
+and `[data-theme="dark"]` for the dark one; no raw colour literals elsewhere. Base rules are
+the narrow-screen case and `min-width` queries layer the desktop grid on top, so the
+cascade stays simple even though desktop is the design priority.
 
-**CSS**
+**Accessibility** — meaningful `alt` on every image (`alt=""` only if decorative); link text
+that makes sense out of context; adequate contrast in **both** themes, checked before a style
+change is called done. Current lowest pair is ~6.7:1.
 
-- One stylesheet for the whole site. Keep it small and legible; no preprocessor.
-- Keep `color-scheme: light dark` and the system-font stack already in place — the site
-  respects the reader's light/dark preference and loads no web fonts.
-- Use CSS custom properties on `:root` for colors and spacing instead of repeating literals.
-- Mobile-first; the existing `max-width: 42rem` measure for body text is intentional and
-  should be preserved for prose. Verify changes at narrow widths.
-
-**Accessibility and performance**
-
-- Every image needs meaningful `alt` (empty `alt=""` only for purely decorative images).
-- Link text must make sense out of context — avoid "click here" / "aquí".
-- Maintain adequate contrast in **both** light and dark mode; check both before calling a
-  style change done.
-- Compress images before committing; prefer SVG for diagrams. Keep total page weight small.
-
-**Content tone**
-
-- Factual and verifiable. Do not invent publications, affiliations, degrees, awards,
-  metrics, or project outcomes — if a detail is unknown, leave a clearly marked placeholder
-  and ask, rather than filling it in plausibly. This is a professional/academic record.
+**Content tone** — factual and verifiable. Do not invent publications, affiliations, degrees,
+awards, metrics or outcomes. If a detail is unknown, leave a marked placeholder and ask. This
+is a professional and academic record.
 
 ## Local preview
-
-No build step, so just serve the directory:
 
 ```
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000 (and http://localhost:8000/es/). Use a server rather than
-opening files directly so that root-relative paths and directory links (`es/` → its
-`index.html`) behave as they will in production.
+Then http://localhost:8000 and http://localhost:8000/es/. Use a server rather than opening
+files directly, so directory links behave as in production.
 
 ## Deployment
 
-GitHub Pages serves this repo directly — **pushing to the default branch publishes the
-site**, with no review step in between. Treat every push as going live:
+GitHub Pages serves this repo directly — **pushing to `main` publishes the site**, with no
+review step. Treat every push as going live.
 
 - Only commit or push when the owner asks.
-- Check both language trees and all four pages before a push that changes shared markup.
-- No `.nojekyll` is needed unless a path starting with `_` is ever added.
+- Check both languages before a push that changes shared markup.
+- No `.nojekyll` is needed unless a path starting with `_` is added.
+- GitHub's CDN caches for 10 minutes and **ignores query strings**, so a change can take that
+  long to appear and a cache-buster will not help. A stale response is not a failed deploy.
 
 ### Custom domain
 
-The site is served at **https://danielipia.com**; `danielipia.github.io` redirects to it.
+Served at **https://danielipia.com**; `danielipia.github.io` and `www` redirect to it, and
+*Enforce HTTPS* is on.
 
-- `CNAME` in the repo root holds the bare domain (`danielipia.com`, no scheme, no trailing
-  slash, one line). **Do not delete or rename it** — removing it drops the custom domain and
-  GitHub reverts to serving at `danielipia.github.io`.
-- DNS is hosted at Cloudflare: four A and four AAAA records at the apex pointing at GitHub
-  Pages, plus a `www` CNAME to `danielipia.github.io.`. All must stay **DNS-only (grey
-  cloud)** — Cloudflare's proxy in front of Pages causes certificate errors and redirect
-  loops.
-- All internal links are relative and no page hardcodes a hostname, so the domain can change
-  without touching markup. Keep it that way: never hardcode `https://danielipia.com` in a
-  page.
+- `CNAME` in the repo root holds the bare domain. **Do not delete or rename it** — removing
+  it drops the custom domain.
+- DNS is at Cloudflare: four A and four AAAA records at the apex pointing at GitHub Pages,
+  plus a `www` CNAME to `danielipia.github.io.`. All must stay **DNS-only (grey cloud)** —
+  Cloudflare's proxy in front of Pages causes certificate errors and redirect loops.
+- No page hardcodes a hostname and all internal links are relative, so the domain can change
+  without touching markup. Keep it that way.

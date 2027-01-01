@@ -1,58 +1,124 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daniel | Ciencia de datos e investigación</title>
-  <meta name="description" content="Daniel, ingeniero físico dedicado a la ciencia de datos y la investigación.">
+  <title>Daniel F. Ipia-Achury</title>
+  <meta name="description" content="Daniel F. Ipia-Achury, ingeniero f&iacute;sico dedicado a la ciencia de datos y la investigaci&oacute;n.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/style.css">
+  <script>
+    /* Aplica el tema guardado antes del primer pintado y muestra el boton solo
+       si hay JavaScript. El claro es el predeterminado. */
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Ir al contenido</a>
+  <a class="skip-link" href="#content">Ir al contenido</a>
 
-  <header class="site-header">
-    <p class="site-name"><a href="index.html">Daniel</a></p>
-    <nav class="site-nav" aria-label="Principal">
-      <ul>
-        <li><a href="index.html" aria-current="page">Sobre mí</a></li>
-        <li><a href="publications.html">Publicaciones</a></li>
-        <li><a href="projects.html">Proyectos</a></li>
-        <li><a href="cv.html">CV y contacto</a></li>
+  <div class="topbar">
+    <a class="btn" href="../index.html" lang="en" hreflang="en">English</a>
+    <button class="btn theme-toggle" id="theme-toggle" type="button"
+            aria-pressed="false" data-label-dark="Oscuro" data-label-light="Claro">
+      <span class="icon" aria-hidden="true">&#9790;</span><span class="txt">Oscuro</span>
+    </button>
+  </div>
+
+  <div class="page" id="content" tabindex="-1">
+
+    <header class="profile">
+      <!-- Foto: coloca una imagen cuadrada en assets/img/ y descomenta.
+      <img class="portrait" src="../assets/img/portrait.jpg" alt="Describe lo que se ve, p. ej. Daniel F. Ipia-Achury al aire libre">
+      -->
+
+      <h1>Daniel F. Ipia-Achury</h1>
+
+      <p class="lead todo">TODO: dos o tres frases, en primera persona. Qui&eacute;n eres, d&oacute;nde
+      trabajas o estudias y en qu&eacute; trabajas. Sin tecnicismos en la primera l&iacute;nea.</p>
+
+      <p class="linkrow todo">TODO: fila de enlaces separados por &middot; &mdash; CV (PDF), GitHub,
+      LinkedIn, Google Scholar, ORCID. Pon solo los que de verdad tengas.</p>
+      <!-- Cuando exista assets/cv-es.pdf y tengas las URLs, sustituye la linea de arriba por:
+      <p class="linkrow">
+        <a href="../assets/cv-es.pdf">CV</a> &middot;
+        <a href="https://github.com/danielipia">GitHub</a> &middot;
+        <a href="https://www.linkedin.com/in/...">LinkedIn</a> &middot;
+        <a href="https://scholar.google.com/citations?user=...">Google Scholar</a> &middot;
+        <a href="https://orcid.org/0000-0000-0000-0000">ORCID</a>
+      </p>
+      -->
+    </header>
+
+    <main>
+      <h2>Novedades</h2>
+      <ul class="dated">
+        <li><span class="when todo">Mes 20XX</span> <span class="todo">TODO: una l&iacute;nea
+        &mdash; un art&iacute;culo aceptado, una charla, un puesto nuevo. De lo m&aacute;s reciente a lo
+        m&aacute;s antiguo. Borra la secci&oacute;n entera si prefieres no mantenerla.</span></li>
       </ul>
-    </nav>
-    <p class="lang"><a href="../index.html" lang="en" hreflang="en">English</a></p>
-  </header>
 
-  <main id="main">
-    <h1>Daniel</h1>
-    <p class="lead">Ingeniero físico dedicado a la ciencia de datos y la investigación.</p>
+      <h2>Investigaci&oacute;n</h2>
+      <p class="todo">TODO: a&ntilde;ade las publicaciones, de la m&aacute;s reciente a la m&aacute;s antigua.
+      Copia la plantilla del comentario HTML de abajo. Indica expl&iacute;citamente los preprints y
+      lo que est&eacute; en revisi&oacute;n.</p>
 
-    <!-- Foto: coloca el archivo en assets/img/ y descomenta.
-    <img src="../assets/img/portrait.jpg" alt="Describe lo que se ve, p. ej. Daniel en el laboratorio" width="200">
-    -->
+      <!-- Plantilla de entrada. Tu nombre en <strong>. Elimina la linea o el enlace que no aplique.
+      <ul class="entries">
+        <li>
+          <img class="thumb" src="../assets/img/pub1.png" alt="Figura del articulo">
+          <p class="entry-title">Titulo del articulo</p>
+          <p class="entry-authors"><strong>D. F. Ipia-Achury</strong>, A. Coautor, B. Coautor</p>
+          <p class="entry-venue">Nombre de la revista, vol. 1, pp. 1&ndash;10 &middot; 2027</p>
+          <p class="entry-links">
+            <a href="https://doi.org/...">Articulo</a> &middot;
+            <a href="https://github.com/danielipia/...">Codigo</a>
+          </p>
+        </li>
+      </ul>
+      -->
 
-    <h2>Sobre mí</h2>
-    <p class="todo">TODO: dos o tres frases sobre tu formación, tu afiliación actual y en qué
-    trabajas. En primera persona, sin tecnicismos en la primera línea.</p>
+      <h2>Proyectos</h2>
+      <p class="todo">TODO: a&ntilde;ade los proyectos, empezando por el m&aacute;s interesante. Entre
+      tres y seis entradas s&oacute;lidas valen m&aacute;s que una lista larga.</p>
 
-    <h2>Intereses de investigación</h2>
-    <ul>
-      <li class="todo">TODO: primer interés</li>
-      <li class="todo">TODO: segundo interés</li>
-      <li class="todo">TODO: tercer interés</li>
-    </ul>
+      <!-- Plantilla de entrada.
+      <ul class="entries">
+        <li>
+          <p class="entry-title">Nombre del proyecto</p>
+          <p class="entry-venue">Python, scikit-learn, DuckDB</p>
+          <p>Que problema resuelve y cual fue el resultado. Una o dos lineas.</p>
+          <p class="entry-links">
+            <a href="https://github.com/danielipia/...">Repositorio</a> &middot;
+            <a href="...">Articulo</a>
+          </p>
+        </li>
+      </ul>
+      -->
 
-    <h2>Actualmente</h2>
-    <p class="todo">TODO: en qué trabajas ahora mismo y si estás abierto a colaboraciones,
-    puestos o revisiones.</p>
+      <h2>Trayectoria</h2>
+      <p class="todo">TODO: formaci&oacute;n &mdash; titulaci&oacute;n, instituci&oacute;n, a&ntilde;os, de lo m&aacute;s
+      reciente a lo m&aacute;s antiguo. A&ntilde;ade el t&iacute;tulo de la tesis y el director si aplica.</p>
+      <p class="todo">TODO: experiencia &mdash; puesto, organizaci&oacute;n, a&ntilde;os y una l&iacute;nea sobre
+      lo que hiciste.</p>
 
-    <p><a href="publications.html">Publicaciones</a> &middot;
-       <a href="projects.html">Proyectos</a> &middot;
-       <a href="cv.html">CV y contacto</a></p>
-  </main>
+      <h2>Contacto</h2>
+      <p class="todo">TODO: el correo que quieras mostrar p&uacute;blicamente. Muchos acad&eacute;micos lo
+      ofuscan, p. ej. <em>daniel [arroba] ejemplo.edu</em>, para frenar a los rastreadores.</p>
+      <p class="linkrow"><a href="https://github.com/danielipia">GitHub</a></p>
+    </main>
+
+  </div>
 
   <footer class="site-footer">
-    <p>&copy; Daniel &middot; <a href="https://github.com/danielipia">GitHub</a></p>
+    <p>&copy; Daniel F. Ipia-Achury &middot; <a href="https://github.com/danielipia/danielipia.github.io">C&oacute;digo</a></p>
   </footer>
+
+  <script src="../assets/theme.js"></script>
 </body>
 </html>
