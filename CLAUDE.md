@@ -7,6 +7,36 @@ Design is adapted from https://www.samuelperezdi.com — single page, single col
 text-forward, short labelled sections, link rows separated by ` · `. Keep that character:
 content first, almost no chrome.
 
+## Reference pages
+
+Two, and they are not used for the same thing.
+
+**https://www.samuelperezdi.com — the design reference.** Every measurement in this project
+comes from its stylesheet, not from taste: 984px container, 22px Palatino, 168px photo, 58px
+gap, 200px thumbnail, 34px under the name, normal-case 20px headings with a hairline rule
+above each section. The intro structure is copied from its markup too, including the
+pronunciation link inside the `<h1>`. When a layout question comes up, download its
+`styles.css` and measure, the way the widths table below was built.
+
+**https://cs.nyu.edu/~fouhey/ — the colour reference, and a content and density one.** The
+palette in `:root` is his, read off his `defaultnew.css`: `#fff` page, `#000` text, `#eee`
+box fill, a `#000` 1px border, and `#a00` for the distinctions on a paper. See
+`## Colour`. For everything else it is the plain
+academic homepage genre: everything on one page, no chrome at all, and a current-status line
+dated at the very top ("Between Sept. 3 2026 and Sept 1. 2027, I am on sabbatical at …")
+before any bio. Worth stealing from it: that dated status line, and the habit of giving a
+real labelled section to small things other people need, such as its **Name Pronunciation
+FAQ** and its **Locations** block, rather than burying them in a sentence.
+
+Do **not** take its presentation. It is Verdana 11pt in grey boxes with 1px black borders,
+laid out in tables, with `<b>` doing the work of headings and no `<h1>` on the page, inside
+an 1100px limiter. An 1100px measure at 11pt is precisely the wide-container-small-type
+problem the `## Layout` section warns about, and the grey bordered box repeated down the page
+is the template look the `## Not looking machine-made` section forbids.
+
+The footer credits only samuelperezdi.com, because only that page's design was adapted.
+Adding Fouhey there would be a credit for something that was not taken.
+
 ## Stack: plain HTML + CSS, no build step
 
 Hand-written static site. **No build, no bundler, no package.json, no JS framework.** The
@@ -107,7 +137,7 @@ while drafting, so remove the class along with the placeholder text.
 
 ### The favicon
 
-`assets/favicon.svg` is a 4&times;4 chessboard, monochrome: `#1a1a1a` with `#fdfdfb` squares.
+`assets/favicon.svg` is a 4×4 chessboard, monochrome: `#1a1a1a` with `#fdfdfb` squares.
 It was a sun in `#E8A33D` until the owner asked for chess and then for no colour.
 
 It carries a `<style>` block with `@media (prefers-color-scheme: dark)` that swaps the two
@@ -130,6 +160,49 @@ silently leaving the mirror stale.
   wrong is the most common breakage here — check after every move.
 - Translate content, not structure. Both keep the same section order and headings so they
   stay diffable.
+
+## Colour
+
+The palette comes from https://cs.nyu.edu/~fouhey/, not from taste. His whole page runs on
+five values, and `defaultnew.css` is where they are written down:
+
+| His value | Where he uses it | Our token |
+| --- | --- | --- |
+| `#fff` | page background | `--bg` |
+| `#000` | body text | `--text` |
+| `#000` | 1px border round every box | `--rule` |
+| `#eee` | box fill | `--note-bg`, `--btn-bg` |
+| `#00a` | `Spotlight` on a paper | `--accent`, so every link |
+| `#a00` | `Oral`, `Highlight -- 2.5% accept rate` | nothing yet; see below |
+
+Neither of his two marks is decoration. Each states something true about the entry it sits
+on, which is what the `## Not looking machine-made` rules demand of any marker. The owner
+asked for blue links, and his blue was already in the palette, so `--accent` is `#00a`.
+
+**`#a00000` is reserved, not forgotten.** Add it as `--mark` when Research gets entries, for
+the same job he gives it: the distinction on a paper. It is not in the stylesheet today
+because nothing uses it, and a token nothing reads is noise.
+
+**What he does not give, and where ours comes from.** He has no muted grey and writes no rule
+for `<a>` at all, so his own links are whatever the browser paints. `--muted` (`#555`) and
+`--secondary` (`#333`) are steps on his axis between `#000` and `#eee`; nothing is invented,
+and no hue enters that he did not use.
+
+**The dark theme is an inversion, not his palette.** He has none, so two values could not
+simply flip:
+
+- `--bg` is `#141414`, not `#000`. Pure white on pure black at 19px Palatino across 984px
+  halates, and the owner asked for it softer. Still on his grey axis, still 18.4:1.
+- `--accent` is `#9999ff`. His `#00a` is 1.5:1 on a dark background; this keeps the hue at
+  7.3:1.
+
+If the palette is ever revised, the accent pair is the one to check first.
+
+Lowest contrast anywhere on the page is now **7.33:1**, the dark link. It was 5.33:1.
+
+`assets/favicon.svg` carries `#000000` and `#ffffff` directly, because an SVG cannot read the
+stylesheet's custom properties. Change them with the palette or the mark drifts out of step.
+It is deliberately not `#141414`: a favicon sits on the browser's tab, not on this page.
 
 ## Theme toggle
 
@@ -198,8 +271,8 @@ It must still work on phones and tablets. Verified at 320 / 375 / 414 / 768 / 10
 
 - Body and heading sizes use `clamp()`; do not replace them with fixed `px`.
 - `.thumb` spans the row's full width below 48rem; `.dated` rows stack below 26rem.
-- The 40rem block only shrinks things: the portrait to 110px with a 14px radius, the
-  spacing token, and the top padding. It does not realign anything.
+- The 40rem block shrinks the portrait to 110px with a 14px radius, the spacing token and the
+  top padding, and centres the name, its pronunciation link and the photo, nothing else.
 - `@media (pointer: coarse)` gives the top-bar buttons a 44px minimum tap target. Keep it.
 - `overflow-wrap: break-word` on `body` stops long DOIs and URLs from overflowing.
 - The print stylesheet drops both width caps, collapses the bio to one column, hides the top
@@ -238,10 +311,10 @@ already made; changing one is fine, drifting back to the default is not.
 - Warm cream background + serif display + terracotta accent. Or near-black + acid green.
   Or a purple-to-blue gradient anywhere.
 - Emoji as section markers or bullets.
-- Everything centred. **The page is left-aligned at every width**, phones included. The
-  reference centres its intro below 640px and this page did too for a while; the owner
-  asked for one alignment everywhere, so the stylesheet now has no `text-align` at all.
-  Do not re-centre the phone layout.
+- Everything centred. The page is left-aligned at every width, with **one exception the owner
+  asked for by name**: below 640px the `<h1>`, its pronunciation link and the portrait centre.
+  The bio and the link row do not. That is the only `text-align` in the stylesheet; do not add
+  a second without being asked.
 - The same rounded card repeated for every block. Cards are for things that are actually
   card-like, and this site has none.
 - A full-viewport hero, or anything sized to `100vh`.
@@ -266,7 +339,9 @@ already made; changing one is fine, drifting back to the default is not.
 - Use border, fill, radius and shadow **by role**, to set off the one element that needs it.
   Uniform treatment everywhere reads as a template.
 - Lay out sibling groups with flex or grid and `gap`, not per-element margins.
-- Pick neutrals with a slight bias toward the accent rather than pure greys.
+- Neutrals are pure greys here, deliberately, because the palette is Fouhey's and his are.
+  This is the one place the page departs from the usual advice to bias neutrals toward the
+  accent. If the palette is ever replaced, put that bias back.
 
 **Words.** The writing gives it away as fast as the design. Write from the reader's side.
 Active voice, specific over clever, short sentences. Avoid em-dash asides, "not X, but Y",
@@ -318,6 +393,13 @@ review step. Treat every push as going live.
 - No `.nojekyll` is needed unless a path starting with `_` is added.
 - GitHub's CDN caches for 10 minutes and **ignores query strings**, so a change can take that
   long to appear and a cache-buster will not help. A stale response is not a failed deploy.
+- **When the owner reports a broken layout just after a deploy, suspect a stale stylesheet
+  before touching the CSS.** The page and `style.css` are cached separately, so a browser can
+  hold the old CSS with the new HTML. That combination does not degrade gently: it once put
+  the whole intro into the portrait's 168px grid column, because the new `.intro` wrapper was
+  auto-placed by grid rules that no longer existed on the server. Check with
+  `curl -D- https://danielipia.com/assets/style.css` that the served file really is current,
+  then ask for Ctrl+Shift+R, and only then read the layout.
 
 ### Custom domain
 

@@ -18,29 +18,46 @@
   --thumb: 12.5rem;      /* 200px */
   --space: 2rem;         /* 32px, the reference's side padding */
 
+  /* Palette taken from https://cs.nyu.edu/~fouhey/ and its defaultnew.css.
+     His whole palette is six values: #fff page, #000 text, #eee box fill, a
+     #000 1px border, and two marks on a paper's distinctions -- #a00 for
+     "Oral" and "Highlight -- 2.5% accept rate", #00a for "Spotlight".
+
+     Links take the blue. The red has no use on this page yet; see ## Colour.
+     He gives no muted grey and writes no rule for <a> at all, so --muted and
+     --secondary are steps on his own grey axis between #000 and #eee. */
   --bg: #ffffff;
-  --text: #1a1a1a;
-  --muted: #6b6b6b;
-  --secondary: #3f3f3f;
-  --rule: #e2e2e0;
-  --accent: #0b5cad;
-  --note-bg: #fff8e1;
-  --note-text: #6b5300;
-  --btn-bg: #f4f4f2;
-  --btn-border: #d6d6d2;
+  --text: #000000;
+  --muted: #555555;
+  --secondary: #333333;
+  --rule: #000000;        /* his 1px border */
+  --accent: #0000aa;      /* his blue, the one he marks 'Spotlight' with */
+  --note-bg: #eeeeee;     /* his box fill */
+  --note-text: #000000;
+  --btn-bg: #eeeeee;      /* his buttonbox; nothing reads these two today */
+  --btn-border: #000000;
 }
 
+/* Fouhey's page has no dark theme at all, so this is an inversion of his axis,
+   not his palette. Two values could not simply flip:
+
+   --bg is #141414, not #000. Pure white on pure black at 19px Palatino across
+   984px halates, and the owner asked for it softer. Still on his grey axis,
+   still 18.4:1 against the text.
+
+   --accent is lightened from his #00a, which is 1.5:1 on a dark background.
+   #9999ff keeps the hue at 7.3:1. */
 [data-theme="dark"] {
-  --bg: #14130f;
-  --text: #ebe9e4;
-  --muted: #a3a097;
-  --secondary: #c9c6bd;
-  --rule: #34322c;
-  --accent: #8fbde8;
-  --note-bg: #2a2416;
-  --note-text: #e3cf92;
-  --btn-bg: #1d1c17;
-  --btn-border: #3b3931;
+  --bg: #141414;
+  --text: #ffffff;
+  --muted: #aaaaaa;
+  --secondary: #cccccc;
+  --rule: #ffffff;
+  --accent: #9999ff;
+  --note-bg: #222222;
+  --note-text: #ffffff;
+  --btn-bg: #222222;
+  --btn-border: #ffffff;
 }
 
 :root { color-scheme: light; }
@@ -309,17 +326,18 @@ p { margin: 0 0 1.1875rem; }
   :root { --space: 1.5rem; --photo: 6.875rem; }   /* 24px, 110px */
   .topbar { padding-top: 2rem; }
   .page { padding-top: 1.5rem; }
-  /* Left-aligned on phones, the same as desktop. The reference centres its
-     intro here; this page does not, because the owner asked for one
-     alignment across every width. Do not re-centre it. */
-  .portrait { border-radius: 0.875rem; }
-  /* Beside a 32px name the link no longer fits on the line. The reference
-     drops it to its own line at 14px here too, but centres it. */
+  /* The name and the photo centre here, and nothing else does. The bio and the
+     link row stay left-aligned, which is what the owner asked for earlier; only
+     these two were called out to centre at the narrowest width. */
+  .profile > h1 { text-align: center; }
+  .portrait { border-radius: 0.875rem; margin-inline: auto; }
+  /* Beside a 32px name the link no longer fits on the line, so it drops to its
+     own at 14px, centred under the name as the reference does it. */
   .pronounce {
     display: block;
     width: fit-content;
-    margin-top: 0.375rem;  /* 6px */
-    font-size: 0.875rem;   /* 14px */
+    margin: 0.375rem auto 0;   /* 6px */
+    font-size: 0.875rem;       /* 14px */
     vertical-align: unset;
   }
 }

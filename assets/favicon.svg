@@ -5,11 +5,11 @@
        ignores the media query gets the light-tab version, which is the plain
        ink board, so the fallback is the design itself. -->
   <style>
-    .board { fill: #1a1a1a; }
-    .sq    { fill: #fdfdfb; }
+    .board { fill: #000000; }
+    .sq    { fill: #ffffff; }
     @media (prefers-color-scheme: dark) {
-      .board { fill: #fdfdfb; }
-      .sq    { fill: #1a1a1a; }
+      .board { fill: #ffffff; }
+      .sq    { fill: #000000; }
     }
   </style>
   <rect class="board" width="32" height="32" rx="4"/>
