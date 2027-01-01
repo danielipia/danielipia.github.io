@@ -143,15 +143,6 @@ h1 {
   margin: 0 0 1.25rem;     /* 20px */
 }
 
-.pronounce {
-  font-size: 1rem;         /* 16px */
-  font-weight: normal;
-  color: var(--muted);
-  /* No negative pull here: below 48rem the element above is the photo, not
-     the name. The desktop grid adds the pull back. */
-  margin: 0 0 1.5rem;
-}
-
 .lead {
   /* The reference sets its lede at the 22px body size in one column. Ours runs
      in two, so it takes the 19px section size: at 22px each column would be
@@ -259,8 +250,6 @@ p { margin: 0 0 1.1875rem; }
   .profile > h1 { grid-column: 1; grid-row: 1; margin-bottom: 0; }
   .profile-text { grid-column: 1; grid-row: 2; min-width: 0; }
   .portrait { grid-column: 2; grid-row: 1 / span 2; margin-bottom: 0; }
-  /* Eats 24px of the 34px row-gap, matching the reference's 10px */
-  .pronounce { margin-top: -1.5rem; }
 
   .entries > li { display: flex; gap: 1.75rem; align-items: flex-start; }
   .thumb { margin-bottom: 0; }

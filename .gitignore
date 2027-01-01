@@ -10,3 +10,6 @@ desktop.ini
 
 # Python (local preview helpers only; nothing here is built)
 __pycache__/
+
+# Claude Code local settings: permissions and machine paths, never published
+.claude/settings.local.json

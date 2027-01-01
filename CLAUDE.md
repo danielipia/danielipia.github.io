@@ -48,7 +48,7 @@ and git are).
 and links out to the real artefacts (CV PDF, GitHub repos, DOIs, profiles). Do not add new
 pages unless the owner asks; a per-project write-up page is the one likely exception.
 
-The intro block is name → photo → pronunciation line → bio → link row. Then the sections:
+The intro block is name → photo → bio → link row. Then the sections:
 News → Research → Projects → Teaching → Background → Personal → Contact. Headings are plain
 words, translated in the Spanish copy.
 
