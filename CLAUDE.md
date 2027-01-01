@@ -55,8 +55,10 @@ and git are).
 and links out to the real artefacts (CV PDF, GitHub repos, DOIs, profiles). Do not add new
 pages unless the owner asks; a per-project write-up page is the one likely exception.
 
-The intro block is name → pronunciation line → photo → bio → link row. Then the
-sections:
+The intro block follows the reference's own structure: an `<h1>` spanning the full width,
+with the bracketed pronunciation link inline inside it, and below it a `.intro` flex row
+holding `.profile-text` (bio, then link row) and the portrait. **The photo sits beside the
+bio, not beside the name.** Then the sections:
 News → Research → Projects → Teaching → Background → Personal → Contact. Headings are plain
 words, translated in the Spanish copy.
 
@@ -74,12 +76,13 @@ words, translated in the Spanish copy.
 - **Personal** — short paragraphs opening with a bold run-in label (`.runin`). This is what
   makes the page read as a person rather than a CV.
 - **News** — dated one-liners. Optional; delete the section rather than let it go stale.
-- **Pronunciation line** — one link under the name, in square brackets, to the owner's
-  SpanishDict entry. The brackets sit outside the `<a>`, so the link text still reads on its
-  own in a screen reader's list of links. It is set in `--muted`, not the accent: an
-  accent-blue link directly under the name competes with the name, which is the one loud
-  thing in the intro. The top-bar buttons already read as interactive in the same muted
-  colour. Contrast is 5.3:1 light and 7.1:1 dark.
+- **Pronunciation link** — inside the `<h1>`, on the name's line, reading
+  `[how to pronounce]` / `[cómo se pronuncia]`, linking to the owner's SpanishDict entry.
+  Set in `--muted`, not the accent: an accent-blue link beside a 46px name competes with it,
+  and the name is the one loud thing in the intro. Contrast is 5.3:1 light and 7.1:1 dark.
+  It must reset `font-weight` and `letter-spacing`, or it inherits the h1's 700 and
+  `-0.02em`. Below 40rem it drops to its own line at 14px, because it no longer fits beside
+  a 32px name.
 
 Teaching, Personal and News are all optional. Delete any of them outright rather than leave
 it empty or stale — an abandoned section is worse than a missing one.
@@ -169,18 +172,20 @@ exactly the problem that started this redesign.
 
 ### The photo sits beside the text, never on a float
 
-`<h1>` and `<p class="pronounce">` are direct children of `header.profile`, before the
-`<img>`, with `.profile-text` after it. That order is what phones get: **name, pronunciation
-line, photo, bio**. The owner asked for it after seeing the name land under the photo — do
-not move the `<h1>` back inside `.profile-text`, which is what caused it.
+`header.profile` holds two children: the `<h1>`, full width, and `.intro`. The pronunciation
+link lives **inside** the `<h1>`, so it sits on the name's own line. `.intro` holds
+`.profile-text` first in the markup and the `<img>` second, matching the reference.
 
-From `48rem` up, `.profile` becomes a grid of two columns: `minmax(0, 1fr)` holds the name,
-the pronunciation line and the bio in three explicitly placed rows, and `var(--photo)` holds
-the portrait, spanning `1 / -1`. There is **no `row-gap`**; each row carries its own bottom
-margin, because the gap under the name (10px) and the gap under the pronunciation line (20px)
-are different. Adding a fourth child to `.profile` means placing it on a row of its own, or
-it lands in the photo's column. Publication entries are still a flex row — `.thumb` beside
-`.entry-info`.
+This was a grid with the photo spanning the name's row until the owner asked to follow the
+reference more closely. The reference puts the name above the row, so the portrait is beside
+the bio only. Do not move the `<h1>` inside `.intro`; that is what put the name next to the
+photo.
+
+`.intro` is `flex-direction: column-reverse` by default and `row` from `48rem`. The reverse
+is deliberate: the markup keeps the text first, and reversing it on narrow screens gives
+**name, photo, bio**, which is the order the owner approved after the name once landed under
+the photo. The gap is 28px stacked and `var(--photo-gap)` in a row, both from the reference.
+Publication entries are a flex row too — `.thumb` beside `.entry-info`.
 
 Neither is a float, and that is deliberate. A float is **not guaranteed to intrude into a
 multicol element**, so a floated photo beside the two-column bio renders differently per

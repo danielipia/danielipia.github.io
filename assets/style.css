@@ -121,6 +121,18 @@ a:hover, a:focus { text-decoration-thickness: 2px; }
 
 .profile { margin-bottom: 1.8125rem; }   /* 29px */
 
+/* The name spans the full width above this row, as on the reference: the photo
+   sits beside the bio and the link row, not beside the name.
+   Narrow screens reverse it so the reading order stays name, photo, bio, which
+   is the order the owner approved. */
+.intro {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1.75rem;            /* 28px, the reference's stacked gap */
+}
+
+.profile-text p:last-child { margin-bottom: 0; }
+
 .portrait {
   display: block;
   width: var(--photo);
@@ -128,7 +140,7 @@ a:hover, a:focus { text-decoration-thickness: 2px; }
   height: auto;            /* the width/height attributes would otherwise distort it */
   aspect-ratio: 1;
   object-fit: cover;
-  margin: 0 0 1.25rem;
+  margin: 0;               /* the .intro gap spaces it */
   border-radius: 1.1875rem;  /* 19px */
 }
 
@@ -138,26 +150,26 @@ h1 {
   line-height: 1.12;
   letter-spacing: -0.02em;
   text-wrap: balance;
-  /* The pronunciation line sits directly under the name at every width, so
-     this gap is to that line, not to the photo. */
-  margin: 0 0 0.625rem;    /* 10px */
+  /* The reference's own gap under the name. The pronunciation link is inside
+     the h1 now, so nothing sits between the name and the intro row. */
+  margin: 0 0 2.125rem;    /* 34px */
 }
 
+/* The pronunciation link rides inside the h1, on the name's own line, exactly
+   as the reference does it. Muted rather than the accent blue: an accent link
+   beside a 46px name competes with it, and the name is the one loud thing in
+   the intro. 5.3:1 light, 7.1:1 dark. */
 .pronounce {
   font-size: 1rem;         /* 16px */
+  font-weight: 400;        /* the h1 is 700; this must not inherit it */
+  letter-spacing: normal;  /* nor the h1's -0.02em */
+  vertical-align: middle;
   color: var(--muted);
-  margin: 0 0 1.25rem;     /* 20px, to the photo on phones, to the bio above 48rem */
-}
-
-/* A quiet link: the accent blue directly under the name competes with it, and
-   the name is the one thing in the intro that should be loud. Muted is already
-   how the top-bar buttons read as interactive. 5.3:1 light, 7.1:1 dark. */
-.pronounce a {
-  color: inherit;
+  white-space: nowrap;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
-.pronounce a:hover, .pronounce a:focus { color: var(--accent); }
+.pronounce:hover, .pronounce:focus { color: var(--accent); }
 
 /* Icons
 
@@ -268,23 +280,16 @@ p { margin: 0 0 1.1875rem; }
    reliable beside a multicol element; a float is not.                  */
 
 @media (min-width: 48rem) {
-  /* Two cells: the name and the bio stack in column 1, the photo sits in
-     column 2 and spans both rows, so it reads as one block beside the text.
-     Grid, not a float: a float is not guaranteed to intrude into the
-     two-column bio, and this keeps the name first in the markup. */
-  .profile {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--photo);
-    column-gap: var(--photo-gap);
-    align-items: start;
+  /* The reference's intro row: text first in the markup, photo beside it.
+     Flex, not a float, because a float is not guaranteed to intrude into the
+     two-column bio. */
+  .intro {
+    flex-direction: row;
+    gap: var(--photo-gap);
+    align-items: flex-start;
   }
-  /* Three stacked rows in column 1, spaced by their own margins rather than a
-     row-gap, because the gap under the name and the gap under the
-     pronunciation line are not the same. */
-  .profile > h1 { grid-column: 1; grid-row: 1; }
-  .profile > .pronounce { grid-column: 1; grid-row: 2; }
-  .profile-text { grid-column: 1; grid-row: 3; min-width: 0; }
-  .portrait { grid-column: 2; grid-row: 1 / -1; margin-bottom: 0; }
+  .profile-text { flex: 1; min-width: 0; }
+  .portrait { flex-shrink: 0; }
 
   .entries > li { display: flex; gap: 1.75rem; align-items: flex-start; }
   .thumb { margin-bottom: 0; }
@@ -308,6 +313,15 @@ p { margin: 0 0 1.1875rem; }
      intro here; this page does not, because the owner asked for one
      alignment across every width. Do not re-centre it. */
   .portrait { border-radius: 0.875rem; }
+  /* Beside a 32px name the link no longer fits on the line. The reference
+     drops it to its own line at 14px here too, but centres it. */
+  .pronounce {
+    display: block;
+    width: fit-content;
+    margin-top: 0.375rem;  /* 6px */
+    font-size: 0.875rem;   /* 14px */
+    vertical-align: unset;
+  }
 }
 
 @media (max-width: 26rem) {
