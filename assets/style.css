@@ -4,10 +4,61 @@
    with a sticky profile column on the left. Below that it collapses to one
    column in document order. Light is the default theme. */
 
+/* Libre Franklin, variable weight 400-700, self-hosted.
+   SIL Open Font License 1.1 - see fonts/OFL.txt.
+   No third-party request: the files are served from this domain. */
+
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/libre-franklin-latin-ext-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/libre-franklin-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/libre-franklin-latin-ext-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/libre-franklin-latin-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --content: 44rem;   /* reading column */
-  --aside: 16rem;     /* profile column on desktop */
-  --gap: 3.5rem;
+  /* Type: Libre Franklin throughout, self-hosted in assets/fonts/. One family
+     only - hierarchy comes from weight and size, not from a second face. The
+     two tokens are kept separate so metadata could diverge later. */
+  --font-body: "Libre Franklin", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-ui: "Libre Franklin", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* One column. --page is the outer measure: the intro block and the rules
+     span it. --content caps running text at ~66 characters in Libre Franklin;
+     it is tied to the typeface, so recompute it if either changes. */
+  --page: 61.5rem;       /* 984px, the reference's container */
+  --content: 47.5rem;    /* 760px: 984 minus the photo and its gap */
+  --photo: 10.5rem;      /* 168px, as the reference */
+  --photo-gap: 3.625rem; /* 58px */
+  --thumb: 12.5rem;      /* 200px */
   --space: 1.25rem;
 
   --bg: #ffffff;
@@ -42,9 +93,9 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
-  line-height: 1.7;
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+  line-height: 1.72;
   -webkit-text-size-adjust: 100%;
   overflow-wrap: break-word;       /* long DOIs must not overflow */
 }
@@ -67,7 +118,7 @@ a:hover, a:focus { text-decoration-thickness: 2px; }
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.5rem;
-  max-width: calc(var(--aside) + var(--gap) + var(--content));
+  max-width: var(--page);
   margin: 0 auto;
   padding: var(--space) var(--space) 0;
 }
@@ -81,7 +132,7 @@ a:hover, a:focus { text-decoration-thickness: 2px; }
   border-radius: 999px;
   background: var(--btn-bg);
   color: var(--text);
-  font: inherit;
+  font-family: var(--font-ui);
   font-size: 0.8125rem;
   line-height: 1.5;
   text-decoration: none;
@@ -101,44 +152,87 @@ a:hover, a:focus { text-decoration-thickness: 2px; }
 /* ---- Page shell ---------------------------------------------------- */
 
 .page {
-  max-width: calc(var(--aside) + var(--gap) + var(--content));
+  max-width: var(--page);
   margin: 0 auto;
   padding: 1.25rem var(--space) 3rem;
 }
 
+/* Running text is capped inside the outer column, so the intro block and the
+   section rules stay wide while paragraphs stay readable. */
+main { max-width: var(--content); }
+
 /* ---- Profile column ------------------------------------------------ */
 
-.profile { margin-bottom: 2.5rem; }
+.profile {
+  margin-bottom: 2.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
 
 .portrait {
   display: block;
-  width: 8.5rem;
+  width: var(--photo);
   max-width: 100%;
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
   border-radius: 8px;
 }
 
+/* Reserved square for the portrait, so the layout shows its space before the
+   real image exists. Delete the rule once .portrait-empty is gone. */
+.portrait-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--photo);
+  aspect-ratio: 1;
+  margin: 0 0 1.25rem;
+  padding: 0.6rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* Small muted line under the name, as the reference uses for pronunciation */
+.pronounce {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: -0.25rem 0 0.9rem;
+}
+
 h1 {
-  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
-  line-height: 1.15;
+  font-size: clamp(1.75rem, 1.29rem + 2.3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.14;
   letter-spacing: -0.015em;
+  text-wrap: balance;
   margin: 0 0 0.6rem;
 }
 
 .lead {
-  font-size: clamp(1.0625rem, 0.99rem + 0.38vw, 1.1875rem);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
   margin: 0 0 1rem;
 }
 
 /* " · " separated link rows */
-.linkrow { color: var(--muted); margin: 0 0 1rem; }
+.linkrow {
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
 .linkrow a { white-space: nowrap; }
 
 /* ---- Content ------------------------------------------------------- */
 
 h2 {
-  font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.3125rem);
+  font-size: clamp(1.0625rem, 0.96rem + 0.5vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   line-height: 1.3;
+  text-wrap: balance;
   margin: 2.5rem 0 0.9rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--rule);
@@ -149,25 +243,58 @@ h3 { font-size: 1.0625rem; line-height: 1.35; margin: 1.5rem 0 0.35rem; }
 p { margin: 0 0 1.1rem; }
 
 /* Dated list (news) */
+/* Link row sitting directly under a section heading (Research: Scholar, GitHub) */
+.section-links {
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin: -0.35rem 0 1.1rem;
+}
+
+/* Run-in bold label opening a paragraph, as the reference uses in Personal */
+.runin > strong { font-weight: 600; }
+
 .dated { list-style: none; margin: 0; padding: 0; }
-.dated > li { display: flex; gap: 1rem; margin-bottom: 0.75rem; }
-.dated .when { color: var(--muted); flex: none; width: 5.5rem; font-size: 0.9375rem; }
+.dated > li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1.25rem;
+  align-items: baseline;
+  margin-bottom: 0.75rem;
+}
+.dated .when {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;   /* dates line up in a column */
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
 
 /* Publication and project entries */
 .entries { list-style: none; margin: 0; padding: 0; }
-.entries > li { overflow: hidden; }
 .entries > li + li { margin-top: 2rem; }
-.entry-title { margin: 0 0 0.2rem; font-size: 1.0625rem; font-weight: 700; }
+.entry-info { flex: 1; min-width: 0; }
+.entry-title { margin: 0 0 0.2rem; font-size: 1rem; font-weight: 600; }
 .entry-authors { margin: 0 0 0.1rem; }
-.entry-venue { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.9375rem; }
-.entry-links { margin: 0; font-size: 0.9375rem; }
+.entry-venue {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.entry-links { font-family: var(--font-ui); margin: 0; font-size: 0.9375rem; }
 .thumb {
-  float: left; width: 7.5rem; margin: 0.25rem 1.1rem 0.6rem 0;
-  border: 1px solid var(--rule); border-radius: 4px;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: var(--thumb);
+  margin: 0 0 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
 }
 
 /* Placeholders still to be written: grep for class="todo" */
 .todo {
+  font-family: var(--font-ui);
   background: var(--note-bg);
   color: var(--note-text);
   padding: 0.7rem 0.9rem;
@@ -176,64 +303,76 @@ p { margin: 0 0 1.1rem; }
 }
 
 .site-footer {
-  max-width: calc(var(--aside) + var(--gap) + var(--content));
+  max-width: var(--page);
   margin: 0 auto;
   padding: var(--space);
   border-top: 1px solid var(--rule);
   color: var(--muted);
+  font-family: var(--font-ui);
   font-size: 0.875rem;
 }
 .site-footer p { margin: 0; }
+.site-footer p + p { margin-top: 0.3rem; }
 
 /* ---- Desktop: two columns ------------------------------------------
    Primary target. The profile becomes a sticky left column so the name,
    photo and links stay in view while the content scrolls.              */
 
+/* ---- From tablet up: the bio runs in two text columns -----------------
+   The intro block spans the full outer column and the bio is set in two,
+   which is why --page is wider than --content. Each bio column lands near
+   40 characters, which is short but fine for a few sentences; it collapses
+   to one column below 48rem.                                            */
+
+@media (min-width: 48rem) {
+  :root { --space: 1.75rem; }
+
+  /* The photo is a flex sibling of the text, as in the reference. Flex is
+     reliable beside a multicol element; a float is not, which is why this is
+     not a float. */
+  .profile {
+    display: flex;
+    gap: var(--photo-gap);
+    align-items: flex-start;
+  }
+  .profile-text { flex: 1; min-width: 0; }
+  .portrait, .portrait-empty { flex-shrink: 0; margin-bottom: 0; order: 2; }
+
+  .entries > li { display: flex; gap: 1.75rem; align-items: flex-start; }
+  .thumb { margin-bottom: 0; }
+
+  .page { padding-top: 2.5rem; padding-bottom: 4.5rem; }
+  h2 { margin-top: 3rem; }
+  .entries > li + li { margin-top: 2.25rem; }
+}
+
 @media (min-width: 64rem) {
   :root { --space: 2rem; }
 
-  .page {
-    display: grid;
-    grid-template-columns: minmax(13rem, var(--aside)) minmax(0, var(--content));
-    column-gap: var(--gap);
-    align-items: start;
-    padding-top: 3rem;
-    padding-bottom: 5rem;
+  /* The bio splits only here. At tablet width the text column is too narrow
+     for two columns: each would land near 23 characters. */
+  .profile .lead {
+    columns: 2;
+    column-gap: 2.5rem;
+    margin-bottom: 1.1rem;
   }
+  .profile .lead > * { break-inside: avoid; }
 
-  .profile {
-    position: sticky;
-    top: 3rem;
-    margin-bottom: 0;
-  }
-  .portrait { width: 100%; margin-bottom: 1.25rem; }
-  .profile .lead { font-size: 1rem; line-height: 1.6; }
-  .profile .linkrow { font-size: 0.9375rem; line-height: 1.9; }
-
-  h2 { margin-top: 3.25rem; }
+  .page { padding-top: 3.5rem; padding-bottom: 5rem; }
+  h2 { margin-top: 3.5rem; }
   .entries > li + li { margin-top: 2.5rem; }
   .dated > li { margin-bottom: 0.85rem; }
 }
 
-@media (min-width: 100rem) {
-  :root { --content: 48rem; --aside: 17rem; --gap: 4rem; }
-}
-
 /* ---- Narrow screens ------------------------------------------------ */
 
-@media (max-width: 30rem) {
-  .thumb { float: none; display: block; width: 100%; max-width: 14rem; margin: 0 0 0.6rem; }
-}
-
 @media (max-width: 26rem) {
-  .dated > li { flex-direction: column; gap: 0.1rem; margin-bottom: 0.9rem; }
-  .dated .when { width: auto; }
+  .dated > li { grid-template-columns: 1fr; gap: 0.1rem; margin-bottom: 0.9rem; }
 }
 
 @media (max-width: 24rem) {
-  :root { --space: 1rem; }
+  :root { --space: 1rem; --photo: 7.5rem; }
   h2 { margin-top: 2rem; }
-  .portrait { width: 7rem; }
 }
 
 /* ---- Other media --------------------------------------------------- */
@@ -245,8 +384,9 @@ p { margin: 0 0 1.1rem; }
 @media print {
   .topbar, .skip-link { display: none; }
   body { background: #fff; color: #000; font-size: 11pt; }
-  .page { display: block; max-width: none; padding: 0; }
-  .profile { position: static; }
+  .page, main { max-width: none; padding: 0; }
+  .profile .lead { columns: 1; }
+  .portrait-empty { display: none; }
   a { color: #000; text-decoration: underline; }
   .entry-links a::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
   .todo { border: 1px solid #000; background: none; color: #000; }

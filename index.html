@@ -8,8 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/style.css">
   <script>
-    /* Apply the stored theme before first paint, and reveal the toggle only
-       when scripting is available. Light is the default. */
+    /* Apply the stored theme before first paint, and reveal the toggle only when scripting is available. Light is the default. */
     (function () {
       try {
         var t = localStorage.getItem("theme");
@@ -33,17 +32,18 @@
   <div class="page" id="content" tabindex="-1">
 
     <header class="profile">
-      <!-- Photo: drop a square image in assets/img/ and uncomment.
+      <!-- Replace this placeholder with the real photo:
       <img class="portrait" src="assets/img/portrait.jpg" alt="Describe what is shown, e.g. Daniel F. Ipia-Achury outdoors">
       -->
+      <p class="portrait-empty todo">TODO: square photo at assets/img/portrait.jpg, then replace this block with the commented img above. This box only reserves the space.</p>
 
+      <div class="profile-text">
       <h1>Daniel F. Ipia-Achury</h1>
+      <p class="pronounce todo">TODO: optional &mdash; a &ldquo;how to pronounce&rdquo; link, as on the reference. Delete this line if you do not want one.</p>
 
-      <p class="lead todo">TODO: two or three sentences, first person. Who you are, where you
-      work or study, and what you work on. Keep jargon out of the first line.</p>
+      <p class="lead todo">TODO: two or three sentences, first person. Who you are, where you work or study, and what you work on. Keep jargon out of the first line. This text runs in two columns from tablet width up.</p>
 
-      <p class="linkrow todo">TODO: link row separated by &middot; &mdash; CV (PDF), GitHub,
-      LinkedIn, Google Scholar, ORCID. Add only the ones you actually have.</p>
+      <p class="linkrow todo">TODO: link row separated by &middot; &mdash; CV (PDF), GitHub, LinkedIn, Google Scholar, ORCID. Add only the ones you actually have.</p>
       <!-- Once assets/cv.pdf exists and you have the profile URLs, replace the line above with:
       <p class="linkrow">
         <a href="assets/cv.pdf">CV</a> &middot;
@@ -53,6 +53,7 @@
         <a href="https://orcid.org/0000-0000-0000-0000">ORCID</a>
       </p>
       -->
+      </div>
     </header>
 
     <main>
@@ -64,6 +65,8 @@
       </ul>
 
       <h2>Research</h2>
+      <p class="section-links todo">TODO: a Google Scholar &middot; GitHub row here, as on the
+      reference, once you have the Scholar URL.</p>
       <p class="todo">TODO: add publications, newest first. Copy the template in the HTML
       comment below. Mark preprints and work under review explicitly.</p>
 
@@ -71,13 +74,15 @@
       <ul class="entries">
         <li>
           <img class="thumb" src="assets/img/pub1.png" alt="Figure from the paper">
-          <p class="entry-title">Title of the paper</p>
-          <p class="entry-authors"><strong>D. F. Ipia-Achury</strong>, A. Coauthor, B. Coauthor</p>
-          <p class="entry-venue">Journal Name, vol. 1, pp. 1&ndash;10 &middot; 2027</p>
-          <p class="entry-links">
+          <div class="entry-info">
+            <p class="entry-title">Title of the paper</p>
+            <p class="entry-authors"><strong>D. F. Ipia-Achury</strong>, A. Coauthor, B. Coauthor</p>
+            <p class="entry-venue">Journal Name, vol. 1, pp. 1&ndash;10 &middot; 2027</p>
+            <p class="entry-links">
             <a href="https://doi.org/...">Paper</a> &middot;
             <a href="https://github.com/danielipia/...">Code</a>
-          </p>
+            </p>
+          </div>
         </li>
       </ul>
       -->
@@ -89,25 +94,39 @@
       <!-- Entry template.
       <ul class="entries">
         <li>
-          <p class="entry-title">Project name</p>
-          <p class="entry-venue">Python, scikit-learn, DuckDB</p>
-          <p>What problem it solves and what the result was. One or two lines.</p>
-          <p class="entry-links">
+          <div class="entry-info">
+            <p class="entry-title">Project name</p>
+            <p class="entry-venue">Python, scikit-learn, DuckDB</p>
+            <p>What problem it solves and what the result was. One or two lines.</p>
+            <p class="entry-links">
             <a href="https://github.com/danielipia/...">Repository</a> &middot;
             <a href="...">Write-up</a>
-          </p>
+            </p>
+          </div>
         </li>
       </ul>
       -->
+
+      <h2>Teaching</h2>
+      <p class="todo">TODO: one line per role, newest first, in the reference's format:
+      <strong>Role</strong> &middot; Course &middot; Institution &middot; Term. Delete the
+      section if you have not taught.</p>
 
       <h2>Background</h2>
       <p class="todo">TODO: education &mdash; degree, institution, years, newest first. Add the
       thesis title and advisor where relevant.</p>
       <p class="todo">TODO: experience &mdash; role, organisation, years, one line on what you did.</p>
 
+      <h2>Personal</h2>
+      <p class="runin todo">TODO: two or three short paragraphs, each opening with a bold
+      run-in label, as the reference does &mdash; <strong>Coffee.</strong> <strong>Music.</strong>
+      <strong>Cycling.</strong> This is the section that makes the page read as a person
+      rather than a CV. Delete it if you would rather keep the site strictly professional.</p>
+
       <h2>Contact</h2>
       <p class="todo">TODO: the email you want shown publicly. Many academics obfuscate it,
       e.g. <em>daniel [at] example.edu</em>, to slow down scrapers.</p>
+      <p class="todo">TODO: optional &mdash; department and postal address, as on the reference.</p>
       <p class="linkrow"><a href="https://github.com/danielipia">GitHub</a></p>
     </main>
 
@@ -115,6 +134,7 @@
 
   <footer class="site-footer">
     <p>&copy; Daniel F. Ipia-Achury &middot; <a href="https://github.com/danielipia/danielipia.github.io">Source</a></p>
+    <p>Last updated: January 2027 &middot; Design adapted from <a href="https://www.samuelperezdi.com">samuelperezdi.com</a></p>
   </footer>
 
   <script src="assets/theme.js"></script>

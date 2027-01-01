@@ -18,7 +18,11 @@ and git are).
 - JavaScript is limited to the theme toggle (`assets/theme.js` plus a small `<head>`
   bootstrap). The site must stay fully readable and navigable with JS disabled; the theme
   button is hidden in that case, via `.js` on `<html>`, because it would do nothing.
-- No external fonts, analytics, trackers, or CDN dependencies. Everything is self-hosted.
+- No analytics, trackers or CDN dependencies, and **no third-party font link**. Webfonts
+  are allowed but must be self-hosted: woff2 files in `assets/fonts/`, declared with
+  `@font-face` and `font-display: swap`, with a real system fallback stack. A
+  `fonts.googleapis.com` link leaks every visitor's IP to Google and is a third-party
+  dependency on a site that otherwise has none.
 
 ## Site structure
 
@@ -43,15 +47,34 @@ and git are).
 and links out to the real artefacts (CV PDF, GitHub repos, DOIs, profiles). Do not add new
 pages unless the owner asks; a per-project write-up page is the one likely exception.
 
-Section order on the page: name → bio → link row → News → Research → Projects → Background
-→ Contact. Headings are plain words, translated in the Spanish copy.
+The intro block is photo → name → pronunciation line → bio → link row. Then the sections:
+News → Research → Projects → Teaching → Background → Personal → Contact. Headings are plain
+words, translated in the Spanish copy.
 
 - **Research** — reverse-chronological. Each entry: optional thumbnail, bold title, author
-  line with the owner's name in `<strong>`, venue line, then a ` · ` link row. Mark preprints
+  line with the owner's name in `<strong>`, venue line, then a ` · ` link row. A
+  `.section-links` row (Scholar · GitHub) sits directly under the heading. Mark preprints
   and under-review work explicitly; never imply something is published when it is not.
 - **Projects** — title, tools, one or two lines on problem and result, link row.
+- **Teaching** — one line per role: `<strong>Role</strong> · Course · Institution · Term`.
 - **Background** — education and experience, newest first.
+- **Personal** — short paragraphs opening with a bold run-in label (`.runin`). This is what
+  makes the page read as a person rather than a CV.
 - **News** — dated one-liners. Optional; delete the section rather than let it go stale.
+
+Teaching, Personal and News are all optional. Delete any of them outright rather than leave
+it empty or stale — an abandoned section is worse than a missing one.
+
+**The footer carries a "Last updated" line and nothing updates it automatically.** Bump the
+month whenever content changes, or remove the line. A date that contradicts the newest News
+entry is the most visible kind of neglect on a page like this.
+
+The footer also credits the design to samuelperezdi.com, which in turn credits
+smsharma.github.io. Keep the credit; the layout is genuinely adapted from it.
+
+`.portrait-empty` is a placeholder box that only reserves the photo's square. Replace the
+whole block with the commented `<img class="portrait">` above it, then delete the
+`.portrait-empty` rule from the stylesheet.
 
 Placeholder content is marked `class="todo"` on the element. `grep -rn 'class="todo"' .`
 lists everything still to be written; the `.todo` style only exists to make gaps obvious
@@ -79,30 +102,115 @@ first paint to avoid a flash, so **keep that script inline and blocking** — mo
 `theme.js` reintroduces the flash. `theme.js` is shared by both languages and takes its
 button labels from `data-label-dark` / `data-label-light`, so it needs no translation.
 
-## Layout: desktop first
+## Layout: one column, two-column bio
 
-**Desktop is the primary target.** From `64rem` up, `.page` is a two-column grid:
-a sticky `header.profile` on the left (photo, name, bio, link row) and `main` on the right
-(the sections). Below `64rem` the grid collapses to one column in document order, profile
-first — so the markup order is already the mobile order and must stay that way.
+**Desktop is the primary target, and the page is a single column.** There is no sidebar and
+no grid. `header.profile` (photo, name, bio, link row) sits at the top, separated by a rule,
+and `main` follows with the sections.
 
-Widths come from three custom properties, not a single measure: `--content` (the reading
-column, 44rem, 48rem past 100rem), `--aside` (the profile column) and `--gap`. The top bar,
-page and footer all use `calc(var(--aside) + var(--gap) + var(--content))` so their edges
-line up; change one property, not three literals.
+### Widths are taken from the reference, measured not guessed
 
-The reading column stays near 44–48rem on purpose. Widening it further to fill a large
-monitor pushes the line length past comfortable reading — use the left column for that
-space instead.
+`samuelperezdi.com` uses `max-width: 984px` on its container with a 22px Palatino body, and
+its running text is **not** 984px wide: the photo and thumbnails sit beside the text as flex
+siblings and eat into it. Those measurements are the source of these tokens.
+
+| Token | Value | What it is |
+| --- | --- | --- |
+| `--page` | 61.5rem (984px) | Outer column: intro block, top bar, section rules, footer |
+| `--content` | 47.5rem (760px) | Caps `main`; 984 minus the photo and its gap |
+| `--photo` | 10.5rem (168px) | Portrait, exactly the reference's size |
+| `--photo-gap` | 3.625rem (58px) | Gap between text and photo |
+| `--thumb` | 12.5rem (200px) | Publication thumbnail |
+
+Running text lands near **77 characters** at the 20px body size, against the reference's 74.
+
+**Width and body size are coupled.** 984px only reads well because the type is large; the
+reference gets there with 22px, this site with a 20px `clamp()` ceiling. If either changes,
+recompute the other — a wide container with small type is exactly the problem that started
+this redesign.
+
+### The photo is a flex sibling, never a float
+
+From `48rem` up, `.profile` is a flex row: `.profile-text` (`flex: 1`) and the portrait with
+`order: 2`, so the markup keeps text first while the photo renders on the right. Publication
+entries work the same way — `.thumb` beside `.entry-info`.
+
+This is deliberate. A float is **not guaranteed to intrude into a multicol element**, so a
+floated photo beside the two-column bio renders differently per browser. Flex is reliable
+there. Do not convert either of these back to floats; the stylesheet has none left.
+
+The bio splits into two columns only from `64rem`, not `48rem`: at tablet width each column
+would land near 23 characters.
 
 It must still work on phones and tablets. Verified at 320 / 375 / 414 / 768 / 1024 / 1440 px.
 
 - Body and heading sizes use `clamp()`; do not replace them with fixed `px`.
-- `.thumb` un-floats and stacks below 30rem; `.dated` rows stack below 26rem.
+- `.thumb` spans the row's full width below 48rem; `.dated` rows stack below 26rem.
 - `@media (pointer: coarse)` gives the top-bar buttons a 44px minimum tap target. Keep it.
 - `overflow-wrap: break-word` on `body` stops long DOIs and URLs from overflowing.
-- The print stylesheet un-grids `.page`, un-sticks the profile, hides the top bar and
-  expands link URLs.
+- The print stylesheet drops both width caps, collapses the bio to one column, hides the top
+  bar and expands link URLs.
+
+## Type
+
+**Libre Franklin**, one family, self-hosted. Variable weight 400–700, roman and italic,
+latin and latin-ext subsets: four woff2 files in `assets/fonts/`, about 124 KB in total,
+declared with `@font-face` and `font-display: swap` at the top of `style.css`. The licence
+(SIL OFL 1.1) ships beside them in `assets/fonts/OFL.txt` and must stay there.
+
+There is no second face. Hierarchy comes from weight and size: 700 for the name, 600 for
+section headings and entry titles, 400 for everything else. `--font-body` and `--font-ui`
+both resolve to the same stack, kept as two tokens only so metadata could diverge later.
+
+Section headings are set in small uppercase with a little tracking and a hairline rule — a
+deliberate institutional register, not a default. If it ever reads as dated, change it on
+purpose rather than drifting to title case.
+
+## Not looking machine-made
+
+The owner's standing complaint is that the page "looks AI-generated". That look comes from
+reaching for defaults instead of deciding. Every rule below is a decision this project has
+already made; changing one is fine, drifting back to the default is not.
+
+**Never use, on this site:**
+
+- Inter, Space Grotesk, Poppins or Montserrat as the typeface. They are the giveaway.
+- Warm cream background + serif display + terracotta accent. Or near-black + acid green.
+  Or a purple-to-blue gradient anywhere.
+- Emoji as section markers or bullets.
+- Everything centred. This page is left-aligned; only deliberate exceptions get centred.
+- The same rounded card repeated for every block. Cards are for things that are actually
+  card-like, and this site has none.
+- A full-viewport hero, or anything sized to `100vh`.
+- Decorative animation. One deliberate moment beats scattered effects, and scattered
+  effects are themselves a tell. Currently the site has none, which is correct.
+
+**Always:**
+
+- Keep running text near **65 characters** per line. This is the single most visible fix:
+  an over-wide measure is what made the first version feel wrong. Check it after any change
+  to `--content` or the font size.
+- Pair a display face and a body face on purpose, and **self-host both** in `assets/fonts/`
+  as woff2 with a real fallback stack. No Google Fonts link, no CDN — see the Stack section.
+- Keep one type scale and stay on it. Sizes come from the scale, not from taste per element.
+- `text-wrap: balance` on headings. `font-variant-numeric: tabular-nums` wherever digits
+  line up in a column, such as the `News` dates.
+- Put the boldness in one place and keep everything around it quiet. On this site that place
+  is the intro block — the wide lede with its two-column bio — not the body text.
+- Use border, fill, radius and shadow **by role**, to set off the one element that needs it.
+  Uniform treatment everywhere reads as a template.
+- Lay out sibling groups with flex or grid and `gap`, not per-element margins.
+- Pick neutrals with a slight bias toward the accent rather than pure greys.
+
+**Words.** The writing gives it away as fast as the design. Write from the reader's side.
+Active voice, specific over clever, short sentences. Avoid em-dash asides, "not X, but Y",
+colon-then-reveal, scare quotes on invented labels, and stock phrases such as "worth noting"
+or "in today's fast-paced world". Any numbered marker, eyebrow or divider must encode
+something true about the content rather than decorate it.
+
+**Specificity beats polish.** Include details only this subject would have — real venues,
+real units, the conventions of the field. A page full of correct-but-generic content reads
+as machine-made no matter how well it is set.
 
 ## Conventions
 
