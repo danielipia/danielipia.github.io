@@ -143,6 +143,22 @@ h1 {
   margin: 0 0 1.25rem;     /* 20px */
 }
 
+/* Icons
+
+   The sprite lives once at the top of <body>. It is taken out of flow rather
+   than display:none, which some browsers refuse to reference a <symbol> from.
+   The symbols carry no fill, so each icon inherits the link colour and needs
+   no second rule for the dark theme. */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.145em;   /* sets the glyph on the text baseline */
+  margin-right: 0.3em;
+}
+
 .lead {
   /* The reference sets its lede at the 22px body size in one column. Ours runs
      in two, so it takes the 19px section size: at 22px each column would be
@@ -291,5 +307,6 @@ p { margin: 0 0 1.1875rem; }
   .profile .lead { columns: 1; }
   a { color: #000; text-decoration: underline; }
   .entry-links a::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+  .icon { display: none; }   /* the URL prints instead */
   .todo { border: 1px solid #000; background: none; color: #000; }
 }

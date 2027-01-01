@@ -18,6 +18,13 @@ and git are).
 - JavaScript is limited to the theme toggle (`assets/theme.js` plus a small `<head>`
   bootstrap). The site must stay fully readable and navigable with JS disabled; the theme
   button is hidden in that case, via `.js` on `<html>`, because it would do nothing.
+- Icons are an inline SVG sprite, not an icon font and not a CDN. A `<svg class="sprite">`
+  with one `<symbol>` per glyph sits at the top of `<body>` on each page, and links reference
+  it with `<use href="#i-github">`. It costs no extra request, works with JS off, and the
+  symbols carry no `fill`, so `fill: currentColor` on `.icon` paints them in both themes.
+  The GitHub mark and the file glyph are Octicons (MIT); the LinkedIn bug is the company's
+  own mark, used only to link to the profile. Adding a glyph means adding a `<symbol>` to
+  **both** pages.
 - No analytics, trackers or CDN dependencies, and **no third-party font link**. The site
   downloads no font at all: the type is Palatino, a system face, declared as a stack with
   real fallbacks. See `## Type`. If a webfont is ever wanted, it must be self-hosted as
@@ -36,8 +43,8 @@ and git are).
     theme.js          Theme toggle
     favicon.svg       Sun mark, #E8A33D
     img/              Photos, figures, thumbnails
-    cv.pdf            (to be added) CV, English
-    cv-es.pdf         (to be added) CV, Spanish
+    cv.pdf            (to be added) CV, English — the link row already points here
+    cv-es.pdf         (to be added) CV, Spanish — the link row already points here
   CNAME               Custom domain; see Deployment
   README.md
   CLAUDE.md
@@ -58,7 +65,9 @@ words, translated in the Spanish copy.
   and under-review work explicitly; never imply something is published when it is not.
 - **Projects** — title, tools, one or two lines on problem and result, link row.
 - **Teaching** — one line per role: `<strong>Role</strong> · Course · Institution · Term`.
-- **Background** — education and experience, newest first.
+- **Background** — education and experience, newest first, as a `.dated` list: the years in
+  a `<span class="when">`, the entry in a second `<span>`. The grid gives each `<li>` exactly
+  two cells, so an entry with one child or three will not line up.
 - **Personal** — short paragraphs opening with a bold run-in label (`.runin`). This is what
   makes the page read as a person rather than a CV.
 - **News** — dated one-liners. Optional; delete the section rather than let it go stale.
