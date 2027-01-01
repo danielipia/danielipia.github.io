@@ -138,14 +138,18 @@ h1 {
   line-height: 1.12;
   letter-spacing: -0.02em;
   text-wrap: balance;
-  margin: 0 0 2.125rem;    /* 34px */
+  /* Narrow screens read name -> photo -> bio, so the gap here is to the
+     photo. The desktop grid below zeroes this and uses row-gap instead. */
+  margin: 0 0 1.25rem;     /* 20px */
 }
 
 .pronounce {
   font-size: 1rem;         /* 16px */
   font-weight: normal;
   color: var(--muted);
-  margin: -1.5rem 0 1.5rem;
+  /* No negative pull here: below 48rem the element above is the photo, not
+     the name. The desktop grid adds the pull back. */
+  margin: 0 0 1.5rem;
 }
 
 .lead {
@@ -241,13 +245,22 @@ p { margin: 0 0 1.1875rem; }
    reliable beside a multicol element; a float is not.                  */
 
 @media (min-width: 48rem) {
+  /* Two cells: the name and the bio stack in column 1, the photo sits in
+     column 2 and spans both rows, so it reads as one block beside the text.
+     Grid, not a float: a float is not guaranteed to intrude into the
+     two-column bio, and this keeps the name first in the markup. */
   .profile {
-    display: flex;
-    gap: var(--photo-gap);
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--photo);
+    column-gap: var(--photo-gap);
+    row-gap: 2.125rem;       /* 34px, the reference's gap under the name */
+    align-items: start;
   }
-  .profile-text { flex: 1; min-width: 0; }
-  .portrait { flex-shrink: 0; margin-bottom: 0; order: 2; }
+  .profile > h1 { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  .profile-text { grid-column: 1; grid-row: 2; min-width: 0; }
+  .portrait { grid-column: 2; grid-row: 1 / span 2; margin-bottom: 0; }
+  /* Eats 24px of the 34px row-gap, matching the reference's 10px */
+  .pronounce { margin-top: -1.5rem; }
 
   .entries > li { display: flex; gap: 1.75rem; align-items: flex-start; }
   .thumb { margin-bottom: 0; }
@@ -267,10 +280,9 @@ p { margin: 0 0 1.1875rem; }
   :root { --space: 1.5rem; --photo: 6.875rem; }   /* 24px, 110px */
   .topbar { padding-top: 2rem; }
   .page { padding-top: 1.5rem; }
-  /* The reference centres its intro on phones and stacks the photo on top */
+  /* The reference centres its intro on phones; ours reads name, photo, bio */
   .profile { text-align: center; }
   .portrait { margin-left: auto; margin-right: auto; border-radius: 0.875rem; }
-  .pronounce { margin-top: -1rem; }
 }
 
 @media (max-width: 26rem) {

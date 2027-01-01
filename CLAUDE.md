@@ -48,7 +48,7 @@ and git are).
 and links out to the real artefacts (CV PDF, GitHub repos, DOIs, profiles). Do not add new
 pages unless the owner asks; a per-project write-up page is the one likely exception.
 
-The intro block is photo → name → pronunciation line → bio → link row. Then the sections:
+The intro block is name → photo → pronunciation line → bio → link row. Then the sections:
 News → Research → Projects → Teaching → Background → Personal → Contact. Headings are plain
 words, translated in the Spanish copy.
 
@@ -108,9 +108,10 @@ button labels from `data-label-dark` / `data-label-light`, so it needs no transl
 
 ## Layout: one column, two-column bio
 
-**Desktop is the primary target, and the page is a single column.** There is no sidebar and
-no grid. `header.profile` (photo, name, bio, link row) sits at the top, separated by a rule,
-and `main` follows with the sections.
+**Desktop is the primary target, and the page is a single column.** There is no sidebar.
+`header.profile` (name, photo, bio, link row) sits at the top, separated by a rule, and
+`main` follows with the sections. The only grid in the page is the two cells inside
+`.profile`, described below; nothing else is laid out on one.
 
 ### Widths are taken from the reference, measured not guessed
 
@@ -136,15 +137,21 @@ face is a true book serif. The reference gets there with 22px, this site with 19
 sections. If either changes, recompute the other — a wide container with small type is
 exactly the problem that started this redesign.
 
-### The photo is a flex sibling, never a float
+### The photo sits beside the text, never on a float
 
-From `48rem` up, `.profile` is a flex row: `.profile-text` (`flex: 1`) and the portrait with
-`order: 2`, so the markup keeps text first while the photo renders on the right. Publication
-entries work the same way — `.thumb` beside `.entry-info`.
+`<h1>` is a direct child of `header.profile`, before the `<img>`, with `.profile-text`
+after it. That order is what phones get: **name, then photo, then bio**. The owner asked for
+this after seeing the name land under the photo — do not move the `<h1>` back inside
+`.profile-text`, which is what caused it.
 
-This is deliberate. A float is **not guaranteed to intrude into a multicol element**, so a
-floated photo beside the two-column bio renders differently per browser. Flex is reliable
-there. Do not convert either of these back to floats; the stylesheet has none left.
+From `48rem` up, `.profile` becomes a two-cell grid: `minmax(0, 1fr)` for the name and the
+bio, stacked in column 1, and `var(--photo)` for the portrait, which spans both rows in
+column 2. `row-gap` is 34px, the reference's gap under the name, so `h1`'s own bottom margin
+is zeroed there. Publication entries are still a flex row — `.thumb` beside `.entry-info`.
+
+Neither is a float, and that is deliberate. A float is **not guaranteed to intrude into a
+multicol element**, so a floated photo beside the two-column bio renders differently per
+browser. Do not convert either of these back to floats; the stylesheet has none left.
 
 The bio splits into two columns only from `64rem`, not `48rem`: at tablet width each column
 would land near 23 characters.
