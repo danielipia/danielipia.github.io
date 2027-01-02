@@ -80,16 +80,64 @@
     <main>
       <h2>News</h2>
       <ul class="dated">
-        <li><span class="when todo">Mon 20XX</span> <span class="todo">TODO: a one-line update
-        &mdash; a paper accepted, a talk given, a new position. Newest first. Delete this whole
-        section if you would rather not maintain it.</span></li>
+        <li><span class="when">Dec 2026</span> <span>Delivered the agricultural sector diagnosis
+        to the Alcald&iacute;a de Guatavita.</span></li>
+        <li><span class="when">Jul 2025</span> <span>Poster at IAU Symposium 400, in Medell&iacute;n.</span></li>
+        <li><span class="when">Jan 2025</span> <span>Wrote an outreach article in
+        <a href="https://astrobitos.org/2025/01/20/el-viento-solar-se-parece-a-un-resorte-mas-de-lo-que-crees/">Astrobites en Espa&ntilde;ol</a>
+        on Alfv&eacute;nic fluctuations in the solar wind.</span></li>
       </ul>
 
       <h2>Research</h2>
-      <p class="section-links todo">TODO: a Google Scholar &middot; GitHub row here, as on the
-      reference, once you have the Scholar URL.</p>
-      <p class="todo">TODO: add publications, newest first. Copy the template in the HTML
-      comment below. Mark preprints and work under review explicitly.</p>
+      <p class="section-links">
+        <a href="https://github.com/danielipia">GitHub</a>
+      </p>
+
+      <ul class="entries">
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Deep learning for differential emission measure (DEM) inversion
+            in the solar corona: interpretability and scaling laws</p>
+            <p class="entry-authors"><strong>D. F. Ipia-Achury</strong>, S. P&eacute;rez-D&iacute;az</p>
+            <p class="entry-venue">In preparation</p>
+            <p class="entry-links">
+            <a href="https://github.com/danielipia/dem-dl">Code</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Automated analysis of magnetohydrodynamic waves in the solar
+            wind using unsupervised learning</p>
+            <p class="entry-authors"><strong>D. F. Ipia-Achury</strong>, C. A. Gonz&aacute;lez</p>
+            <p class="entry-venue">In preparation</p>
+          </div>
+        </li>
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Automated analysis of magnetohydrodynamics (MHD) waves in the
+            solar wind: cataloging and classification</p>
+            <p class="entry-authors"><strong>D. F. Ipia-Achury</strong></p>
+            <p class="entry-venue">Universidad de Antioquia institutional repository &middot; 2025</p>
+            <p class="entry-links">
+            <a href="https://bibliotecadigital.udea.edu.co/entities/publication/43f5a5f7-e235-4205-b5be-75f446950983">Repository</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Effect of ultrasonically stimulated potato germination during
+            soaking on the physicochemical properties of starch and its use in edible films</p>
+            <p class="entry-authors">P. Pineda-G&oacute;mez, <strong>D. F. Ipia-Achury</strong>,
+            M. E. Rodr&iacute;guez-Garc&iacute;a</p>
+            <p class="entry-venue">International Journal of Biological Macromolecules, vol. 277,
+            134508 &middot; 2024</p>
+            <p class="entry-links">
+            <a href="https://www.sciencedirect.com/science/article/pii/S0141813024053133">Paper</a>
+            </p>
+          </div>
+        </li>
+      </ul>
 
       <!-- Entry template. Own name in <strong>. Drop any line or link that does not apply.
       <ul class="entries">
@@ -109,8 +157,43 @@
       -->
 
       <h2>Projects</h2>
-      <p class="todo">TODO: add projects, most interesting first. Three to six strong entries
-      beat a long list.</p>
+      <ul class="entries">
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">DEM-DL</p>
+            <p class="entry-venue">Python, PyTorch, SunPy, Astropy, NumPy</p>
+            <p>Neural networks that recover the differential emission measure of the solar corona
+            from the six SDO/AIA EUV channels, over 18 temperature bins. They are trained to
+            reproduce what classical solvers get, and the current work is on what the networks
+            learn internally and how that changes with model size.</p>
+            <p class="entry-links">
+            <a href="https://github.com/danielipia/dem-dl">Repository</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Agricultural diagnosis of Guatavita</p>
+            <p class="entry-venue">Python, GeoPandas, Rasterio, QGIS, LaTeX</p>
+            <p>The municipality had no current picture of its farming and livestock sector. I ran
+            the surveys and pulled together what UPRA, DANE, ICA and IDEAM already held, and wrote
+            the result up as the technical report the Alcald&iacute;a now uses for its rural
+            planning.</p>
+          </div>
+        </li>
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Alfv&eacute;nic fluctuations in the solar wind</p>
+            <p class="entry-venue">Python, NumPy, pandas</p>
+            <p>Twenty years of Wind spacecraft plasma measurements, 1998 to 2019, turned into time
+            series of the quantities that describe Alfv&eacute;nic fluctuations in the MHD range,
+            and then into a look at how those quantities change with distance and solar cycle.</p>
+            <p class="entry-links">
+            <a href="https://astrobitos.org/2025/01/20/el-viento-solar-se-parece-a-un-resorte-mas-de-lo-que-crees/">Outreach article</a>
+            </p>
+          </div>
+        </li>
+      </ul>
 
       <!-- Entry template.
       <ul class="entries">
@@ -129,9 +212,9 @@
       -->
 
       <h2>Teaching</h2>
-      <p class="todo">TODO: one line per role, newest first, in the reference's format:
-      <strong>Role</strong> &middot; Course &middot; Institution &middot; Term. Delete the
-      section if you have not taught.</p>
+      <p><strong>Teaching assistant</strong> &middot; Mechanics, Electromagnetism, Waves and
+      Optics &middot; Facultad de Ciencias Exactas y Naturales, Universidad Nacional de Colombia,
+      Manizales &middot; 2021&ndash;2023</p>
 
       <h2>Background</h2>
       <p>Since 2026 I have worked as a data analyst in the Secretar&iacute;a de Desarrollo
@@ -152,9 +235,8 @@
       rather than a CV. Delete it if you would rather keep the site strictly professional.</p>
 
       <h2>Contact</h2>
-      <p class="todo">TODO: the email you want shown publicly. Many academics obfuscate it,
-      e.g. <em>daniel [at] example.edu</em>, to slow down scrapers.</p>
-      <p class="todo">TODO: optional &mdash; department and postal address, as on the reference.</p>
+      <p>dipia [at] unal.edu.co</p>
+      <p>Manizales, Caldas, Colombia</p>
       <p class="linkrow">
         <a href="https://github.com/danielipia"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a> &middot;
         <a href="https://www.linkedin.com/in/danielipia"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>

@@ -62,7 +62,7 @@
           f&iacute;sicas.</p>
 
           <p class="linkrow">
-            <a href="../assets/cv-es.pdf"><svg class="icon" aria-hidden="true"><use href="#i-cv"></use></svg>CV</a> &middot;
+            <a href="../assets/cv.pdf"><svg class="icon" aria-hidden="true"><use href="#i-cv"></use></svg>CV</a> &middot;
             <a href="https://github.com/danielipia"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a> &middot;
             <a href="https://www.linkedin.com/in/danielipia"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
           </p>
@@ -81,17 +81,66 @@
     <main>
       <h2>Novedades</h2>
       <ul class="dated">
-        <li><span class="when todo">Mes 20XX</span> <span class="todo">TODO: una l&iacute;nea
-        &mdash; un art&iacute;culo aceptado, una charla, un puesto nuevo. De lo m&aacute;s reciente a lo
-        m&aacute;s antiguo. Borra la secci&oacute;n entera si prefieres no mantenerla.</span></li>
+        <li><span class="when">Dic 2026</span> <span>Entregu&eacute; el diagn&oacute;stico del sector
+        agropecuario a la Alcald&iacute;a de Guatavita.</span></li>
+        <li><span class="when">Jul 2025</span> <span>P&oacute;ster en el Simposio 400 de la UAI, en
+        Medell&iacute;n.</span></li>
+        <li><span class="when">Ene 2025</span> <span>Escrib&iacute; un art&iacute;culo de divulgaci&oacute;n en
+        <a href="https://astrobitos.org/2025/01/20/el-viento-solar-se-parece-a-un-resorte-mas-de-lo-que-crees/">Astrobites en Espa&ntilde;ol</a>
+        sobre las fluctuaciones alfv&eacute;nicas del viento solar.</span></li>
       </ul>
 
       <h2>Investigaci&oacute;n</h2>
-      <p class="section-links todo">TODO: una fila Google Scholar &middot; GitHub aqu&iacute;, como en
-      la referencia, cuando tengas la URL de Scholar.</p>
-      <p class="todo">TODO: a&ntilde;ade las publicaciones, de la m&aacute;s reciente a la m&aacute;s antigua.
-      Copia la plantilla del comentario HTML de abajo. Indica expl&iacute;citamente los preprints y
-      lo que est&eacute; en revisi&oacute;n.</p>
+      <p class="section-links">
+        <a href="https://github.com/danielipia">GitHub</a>
+      </p>
+
+      <ul class="entries">
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Aprendizaje profundo para la inversi&oacute;n de la medida de
+            emisi&oacute;n diferencial (DEM) en la corona solar: interpretabilidad y leyes de
+            escala</p>
+            <p class="entry-authors"><strong>D. F. Ipia-Achury</strong>, S. P&eacute;rez-D&iacute;az</p>
+            <p class="entry-venue">En preparaci&oacute;n</p>
+            <p class="entry-links">
+            <a href="https://github.com/danielipia/dem-dl">C&oacute;digo</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">An&aacute;lisis automatizado de ondas magnetohidrodin&aacute;micas en
+            el viento solar mediante aprendizaje no supervisado</p>
+            <p class="entry-authors"><strong>D. F. Ipia-Achury</strong>, C. A. Gonz&aacute;lez</p>
+            <p class="entry-venue">En preparaci&oacute;n</p>
+          </div>
+        </li>
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Automated analysis of magnetohydrodynamics (MHD) waves in the
+            solar wind: cataloging and classification</p>
+            <p class="entry-authors"><strong>D. F. Ipia-Achury</strong></p>
+            <p class="entry-venue">Repositorio institucional de la Universidad de Antioquia &middot; 2025</p>
+            <p class="entry-links">
+            <a href="https://bibliotecadigital.udea.edu.co/entities/publication/43f5a5f7-e235-4205-b5be-75f446950983">Repositorio</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Effect of ultrasonically stimulated potato germination during
+            soaking on the physicochemical properties of starch and its use in edible films</p>
+            <p class="entry-authors">P. Pineda-G&oacute;mez, <strong>D. F. Ipia-Achury</strong>,
+            M. E. Rodr&iacute;guez-Garc&iacute;a</p>
+            <p class="entry-venue">International Journal of Biological Macromolecules, vol. 277,
+            134508 &middot; 2024</p>
+            <p class="entry-links">
+            <a href="https://www.sciencedirect.com/science/article/pii/S0141813024053133">Art&iacute;culo</a>
+            </p>
+          </div>
+        </li>
+      </ul>
 
       <!-- Plantilla de entrada. Tu nombre en <strong>. Elimina la linea o el enlace que no aplique.
       <ul class="entries">
@@ -111,8 +160,44 @@
       -->
 
       <h2>Proyectos</h2>
-      <p class="todo">TODO: a&ntilde;ade los proyectos, empezando por el m&aacute;s interesante. Entre
-      tres y seis entradas s&oacute;lidas valen m&aacute;s que una lista larga.</p>
+      <ul class="entries">
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">DEM-DL</p>
+            <p class="entry-venue">Python, PyTorch, SunPy, Astropy, NumPy</p>
+            <p>Redes neuronales que recuperan la medida de emisi&oacute;n diferencial de la corona
+            solar a partir de los seis canales EUV de SDO/AIA, en 18 intervalos de temperatura.
+            Se entrenan para reproducir lo que obtienen los m&eacute;todos cl&aacute;sicos, y ahora
+            trabajo en qu&eacute; aprenden por dentro y c&oacute;mo cambia eso con el tama&ntilde;o del
+            modelo.</p>
+            <p class="entry-links">
+            <a href="https://github.com/danielipia/dem-dl">Repositorio</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Diagn&oacute;stico agropecuario de Guatavita</p>
+            <p class="entry-venue">Python, GeoPandas, Rasterio, QGIS, LaTeX</p>
+            <p>El municipio no ten&iacute;a un retrato actual de su sector agropecuario. Levant&eacute;
+            las encuestas y reun&iacute; lo que ya ten&iacute;an UPRA, DANE, ICA e IDEAM, y escrib&iacute; con
+            eso el informe t&eacute;cnico que la Alcald&iacute;a usa para planear lo rural.</p>
+          </div>
+        </li>
+        <li>
+          <div class="entry-info">
+            <p class="entry-title">Fluctuaciones alfv&eacute;nicas en el viento solar</p>
+            <p class="entry-venue">Python, NumPy, pandas</p>
+            <p>Veinte a&ntilde;os de medidas de plasma de la sonda Wind, de 1998 a 2019, convertidos en
+            series de tiempo de las cantidades que describen las fluctuaciones alfv&eacute;nicas en el
+            rango MHD, y luego en un an&aacute;lisis de c&oacute;mo var&iacute;an con la distancia y el ciclo
+            solar.</p>
+            <p class="entry-links">
+            <a href="https://astrobitos.org/2025/01/20/el-viento-solar-se-parece-a-un-resorte-mas-de-lo-que-crees/">Art&iacute;culo de divulgaci&oacute;n</a>
+            </p>
+          </div>
+        </li>
+      </ul>
 
       <!-- Plantilla de entrada.
       <ul class="entries">
@@ -131,9 +216,9 @@
       -->
 
       <h2>Docencia</h2>
-      <p class="todo">TODO: una l&iacute;nea por puesto, de lo m&aacute;s reciente a lo m&aacute;s antiguo, con
-      el formato de la referencia: <strong>Puesto</strong> &middot; Asignatura &middot;
-      Instituci&oacute;n &middot; Periodo. Borra la secci&oacute;n si no has dado clase.</p>
+      <p><strong>Monitor acad&eacute;mico</strong> &middot; Mec&aacute;nica, Electromagnetismo y Ondas y
+      &Oacute;ptica &middot; Facultad de Ciencias Exactas y Naturales, Universidad Nacional de
+      Colombia, sede Manizales &middot; 2021&ndash;2023</p>
 
       <h2>Trayectoria</h2>
       <p>Desde 2026 trabajo como analista de datos en la Secretar&iacute;a de Desarrollo
@@ -155,9 +240,8 @@
       estrictamente profesional.</p>
 
       <h2>Contacto</h2>
-      <p class="todo">TODO: el correo que quieras mostrar p&uacute;blicamente. Muchos acad&eacute;micos lo
-      ofuscan, p. ej. <em>daniel [arroba] ejemplo.edu</em>, para frenar a los rastreadores.</p>
-      <p class="todo">TODO: opcional &mdash; departamento y direcci&oacute;n postal, como en la referencia.</p>
+      <p>dipia [arroba] unal.edu.co</p>
+      <p>Manizales, Caldas, Colombia</p>
       <p class="linkrow">
         <a href="https://github.com/danielipia"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a> &middot;
         <a href="https://www.linkedin.com/in/danielipia"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
