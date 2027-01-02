@@ -114,6 +114,12 @@ words, translated in the Spanish copy.
   `-0.02em`. Below 40rem it drops to its own line at 14px, because it no longer fits beside
   a 32px name.
 
+- **Fun and games** (`Pasatiempos`) — the one section that ships **commented out**, in both
+  files, just above Contact. It is the reference's `Fun & Games`: small things that are
+  neither research nor a project, each a bold run-in label, one or two plain sentences and a
+  link out. It stays commented until there is a first real item, because an empty heading on
+  the live page is worse than no section. Uncomment both language copies in the same change.
+
 Teaching, Personal and News are all optional. Delete any of them outright rather than leave
 it empty or stale — an abandoned section is worse than a missing one.
 
